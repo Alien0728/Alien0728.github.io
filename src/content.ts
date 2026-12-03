@@ -176,12 +176,12 @@ const en: Content = {
         period: 'Nov 2020 – Feb 2025',
         points: [
           'Built a payment gateway for the Vietnam market, writing nearly all of it myself: the payment pages in Vue, and the back end (MVC and admin UI) in Laravel. It went from kickoff to production in under 2 months and grew to over RM 1M in monthly revenue.',
-          'Also the project manager for the gateway: worked out requirements with the client, and helped merchants with API integration and technical issues.',
+          'Project manager for the gateway: worked out requirements with the client, helped merchants with API integration and technical issues, and led 2 developers who handled basic business requirements and acted as backup.',
           'Wrote the payment callback handling with JWT + MD5 signature checks, row locking and idempotent processing: a duplicate callback never credits an order twice, and no payment data was lost in production.',
-          'Project manager on other selected projects, leading 2 developers from requirements to production.',
+          'Project manager for MLM systems, leading a team of 3 (2 back end, 1 front end) while building the front end and the complex back-end logic myself. Gathered requirements with the client and helped customers solve problems.',
           'Built FaceShort, a short-video app, in a 3-person team with Uni-app and Vue, and published it on the App Store.',
         ],
-        tags: ['Vue', 'Laravel', 'Payments', 'Uni-app', 'Project management'],
+        tags: ['Vue', 'Laravel', 'Payments', 'Project management', 'Uni-app'],
       },
       {
         role: 'Programmer',
@@ -198,7 +198,7 @@ const en: Content = {
   projects: {
     eyebrow: 'Projects',
     title: 'Selected work',
-    intro: 'Company products are private, so the first three are described rather than linked. The AI chat demos are open source, with live demos you can try.',
+    intro: 'Company products are private, so they are described rather than linked. The AI chat demos are open source, with live demos you can try.',
     items: [
       {
         title: 'Real-time crypto trading PWA',
@@ -225,6 +225,19 @@ const en: Content = {
           'Requirements with the client, integration support for merchants',
         ],
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
+      },
+      {
+        title: 'MLM membership & reward platforms',
+        kind: 'Company product · PM & full stack',
+        summary:
+          'Member platforms with a referral (upline) tree, team and club rewards calculated by scheduled jobs, wallets with deposits and withdrawals, and an admin panel with roles and permissions.',
+        points: [
+          'Led a team of 3: 2 back end, 1 front end',
+          'Built the front end and the complex back-end logic myself',
+          'Top contributor on the main project, 1,000+ commits',
+          'Requirements with the client, support for customers',
+        ],
+        tags: ['Vue 2', 'Element UI', 'Laravel', 'MySQL', 'i18n'],
       },
       {
         title: 'ThinkPHP 3.2 → 8.1 migration',
@@ -386,12 +399,12 @@ const zh: Content = {
         period: '2020 年 11 月 – 2025 年 2 月',
         points: [
           '从零开发面向越南市场的支付网关，前后端基本都由我一人完成：支付页面用 Vue，后端（MVC 和管理后台界面）用 Laravel。不到 2 个月从立项到上线，后来平台每月收益超过 100 万马币。',
-          '同时担任这个项目的项目经理：和客户讨论需求，并协助商户完成接口对接、解决技术问题。',
+          '担任这个项目的项目经理：和客户讨论需求，协助商户完成接口对接、解决技术问题，并带领 2 名开发处理基础业务需求，主要作为后备人手。',
           '编写支付回调处理：JWT + MD5 签名验证、行锁和幂等处理，重复回调不会重复入账，上线后支付数据零丢失。',
-          '在其他部分项目中担任项目经理，带领 2 名开发从需求做到上线。',
+          '担任 MLM 系统的项目经理，带领 3 人团队（2 名后端、1 名前端），同时亲自开发前端和复杂的后端逻辑；和客户讨论需求，并帮助用户解决问题。',
           '在 3 人团队中用 Uni-app 和 Vue 开发短视频 App FaceShort，并上架 App Store。',
         ],
-        tags: ['Vue', 'Laravel', '支付', 'Uni-app', '项目管理'],
+        tags: ['Vue', 'Laravel', '支付', '项目管理', 'Uni-app'],
       },
       {
         role: '程序员',
@@ -406,7 +419,7 @@ const zh: Content = {
   projects: {
     eyebrow: '项目',
     title: '代表作品',
-    intro: '公司产品不公开，所以前三个只做介绍、没有链接。AI 聊天 demo 是开源的，可以直接在线试用。',
+    intro: '公司产品不公开，所以只做介绍、没有链接。AI 聊天 demo 是开源的，可以直接在线试用。',
     items: [
       {
         title: '实时加密货币交易 PWA',
@@ -422,6 +435,13 @@ const zh: Content = {
         summary: '面向越南市场的银行转账（上传付款凭证）和 QR 码支付。前后端基本都由我完成：Vue 支付页面，以及 Laravel 后端（MVC 和管理后台界面）。',
         points: ['不到 2 个月从立项到上线', '每月收益超过 100 万马币', '签名验证、幂等的支付回调', '和客户讨论需求，协助商户对接'],
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
+      },
+      {
+        title: 'MLM 会员与奖励平台',
+        kind: '公司产品 · 项目经理 & 全栈',
+        summary: '会员平台：推荐关系（上下线）树、由定时任务计算的团队和俱乐部奖励、钱包充值提现，以及带角色权限的管理后台。',
+        points: ['带领 3 人团队：2 名后端、1 名前端', '亲自开发前端和复杂的后端逻辑', '主项目贡献最多，1000+ 次提交', '和客户讨论需求，帮助用户解决问题'],
+        tags: ['Vue 2', 'Element UI', 'Laravel', 'MySQL', 'i18n'],
       },
       {
         title: 'ThinkPHP 3.2 → 8.1 迁移',
