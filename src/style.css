@@ -911,6 +911,11 @@ button {
   .project--featured {
     flex-direction: column;
   }
+  /* In a column the 46% basis would apply to the card's (indefinite) height
+     and the chart would spill out of the card; size it by its content. */
+  .project--featured .project__visual {
+    flex: none;
+  }
   .skills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
