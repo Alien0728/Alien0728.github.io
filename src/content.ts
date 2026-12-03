@@ -175,7 +175,7 @@ const en: Content = {
         place: 'Johor, Malaysia',
         period: 'Nov 2020 – Feb 2025',
         points: [
-          'Built a payment gateway end to end for the Vietnam market (Laravel back office, Vue payment pages), from kickoff to production in under 2 months. It grew to over RM 1M in monthly revenue.',
+          'Built a payment gateway end to end for the Vietnam market (Laravel backend and admin dashboard, Vue payment pages), from kickoff to production in under 2 months. It grew to over RM 1M in monthly revenue.',
           'Wrote the payment callback handling with JWT + MD5 signature checks, row locking and idempotent processing: a duplicate callback never credits an order twice, and no payment data was lost in production.',
           'Project manager on selected projects, leading 2 developers from requirements to production.',
           'Built FaceShort, a short-video app, in a 3-person team with Uni-app and Vue, and published it on the App Store.',
@@ -216,7 +216,7 @@ const en: Content = {
         title: 'Payment gateway',
         kind: 'Company product · Full stack',
         summary:
-          'Bank transfer with proof-of-payment upload and QR payments for the Vietnam market, with an admin back office.',
+          'Bank transfer with proof-of-payment upload and QR payments for the Vietnam market: Laravel backend and admin dashboard, Vue payment pages.',
         points: ['Kickoff to production in < 2 months', 'Over RM 1M in monthly revenue', 'Idempotent, signed callbacks'],
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
       },
@@ -379,7 +379,7 @@ const zh: Content = {
         place: '马来西亚柔佛',
         period: '2020 年 11 月 – 2025 年 2 月',
         points: [
-          '从零开发面向越南市场的支付网关（Laravel 管理后台、Vue 支付页面），不到 2 个月从立项到上线，后来平台每月收益超过 100 万马币。',
+          '从零开发面向越南市场的支付网关（Laravel 后端与管理后台、Vue 支付页面），不到 2 个月从立项到上线，后来平台每月收益超过 100 万马币。',
           '编写支付回调处理：JWT + MD5 签名验证、行锁和幂等处理，重复回调不会重复入账，上线后支付数据零丢失。',
           '在部分项目中担任项目经理，带领 2 名开发从需求做到上线。',
           '在 3 人团队中用 Uni-app 和 Vue 开发短视频 App FaceShort，并上架 App Store。',
@@ -412,7 +412,7 @@ const zh: Content = {
       {
         title: '支付网关',
         kind: '公司产品 · 全栈',
-        summary: '面向越南市场的银行转账（上传付款凭证）和 QR 码支付，以及管理后台。',
+        summary: '面向越南市场的银行转账（上传付款凭证）和 QR 码支付：Laravel 后端与管理后台、Vue 支付页面。',
         points: ['不到 2 个月从立项到上线', '每月收益超过 100 万马币', '签名验证、幂等的支付回调'],
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
       },
