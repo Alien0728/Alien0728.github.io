@@ -35,9 +35,8 @@
         if (theme !== 'light' && theme !== 'dark') {
           theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
-        if (lang !== 'en' && lang !== 'zh') {
-          lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en'
-        }
+        // English by default; 中文 only when the visitor picked it before.
+        if (lang !== 'zh') lang = 'en'
         d.dataset.theme = theme
         d.lang = lang === 'zh' ? 'zh-CN' : 'en'
       })()

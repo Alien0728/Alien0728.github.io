@@ -6,7 +6,7 @@ A one-page introduction: who I am, where I've worked, selected projects, skills 
 
 ## Features
 
-- English / 中文 switch (follows the browser language on first visit, then remembers your choice)
+- English by default, with a 中文 switch that remembers your choice
 - Light and dark themes (follows the system setting, with a toggle)
 - Responsive layout with a mobile menu
 - Active section highlighting in the nav, scroll-in animations (turned off for `prefers-reduced-motion`)
