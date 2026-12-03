@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goh Khian Meng — Frontend Developer (Vue.js)</title>
+    <meta
+      name="description"
+      content="Frontend developer with 6+ years in fintech. Vue 3 + TypeScript, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore, Malaysia and remote roles."
+    />
+    <meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Goh Khian Meng — Frontend Developer (Vue.js)" />
+    <meta property="og:description" content="Vue 3 + TypeScript · Fintech · Real-time trading & payment systems" />
+    <meta property="og:image" content="https://alien0728.github.io/og.jpg" />
+    <meta property="og:url" content="https://alien0728.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Set theme and language before first paint so there is no flash.
+      ;(function () {
+        var d = document.documentElement
+        var theme, lang
+        try {
+          theme = localStorage.getItem('theme')
+          lang = localStorage.getItem('lang')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        if (lang !== 'en' && lang !== 'zh') {
+          lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en'
+        }
+        d.dataset.theme = theme
+        d.lang = lang === 'zh' ? 'zh-CN' : 'en'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

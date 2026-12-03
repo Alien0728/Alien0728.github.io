@@ -1,0 +1,481 @@
+export type Locale = 'en' | 'zh'
+
+export const links = {
+  email: 'gkhianmeng@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/khian-meng-goh-567761233',
+  github: 'https://github.com/Alien0728',
+  source: 'https://github.com/Alien0728/Alien0728.github.io',
+}
+
+export interface Stat {
+  value: string
+  label: string
+}
+
+export interface Job {
+  role: string
+  company: string
+  place: string
+  period: string
+  points: string[]
+  tags: string[]
+}
+
+export interface Project {
+  title: string
+  kind: string
+  summary: string
+  points: string[]
+  tags: string[]
+  featured?: boolean
+  links?: { label: string; href: string }[]
+}
+
+export interface SkillGroup {
+  name: string
+  items: string[]
+}
+
+export interface Content {
+  meta: { title: string; description: string }
+  nav: { id: string; label: string }[]
+  ui: {
+    skip: string
+    menu: string
+    close: string
+    themeToLight: string
+    themeToDark: string
+    langSwitch: string
+    langSwitchLabel: string
+    copy: string
+    copied: string
+  }
+  hero: {
+    status: string
+    hello: string
+    name: string
+    role: string
+    tagline: string
+    primary: string
+    secondary: string
+    photoAlt: string
+    stats: Stat[]
+  }
+  about: {
+    eyebrow: string
+    title: string
+    body: string[]
+    principlesTitle: string
+    principles: { title: string; text: string }[]
+    facts: { label: string; value: string }[]
+  }
+  experience: { eyebrow: string; title: string; jobs: Job[] }
+  projects: { eyebrow: string; title: string; intro: string; items: Project[] }
+  skills: { eyebrow: string; title: string; groups: SkillGroup[] }
+  contact: {
+    eyebrow: string
+    title: string
+    text: string
+    emailLabel: string
+    location: string
+  }
+  footer: { built: string; source: string }
+}
+
+const en: Content = {
+  meta: {
+    title: 'Goh Khian Meng — Frontend Developer (Vue.js)',
+    description:
+      'Frontend developer with 6+ years in fintech. Vue 3 + TypeScript, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore, Malaysia and remote roles.',
+  },
+  nav: [
+    { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'contact', label: 'Contact' },
+  ],
+  ui: {
+    skip: 'Skip to content',
+    menu: 'Open menu',
+    close: 'Close menu',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
+    langSwitch: '中文',
+    langSwitchLabel: '切换到中文',
+    copy: 'Copy email',
+    copied: 'Copied!',
+  },
+  hero: {
+    status: 'Available now · Singapore, Malaysia or remote',
+    hello: "Hi, I'm",
+    name: 'Goh Khian Meng',
+    role: 'Frontend Developer · Vue 3 + TypeScript',
+    tagline:
+      'I build fast, dependable web apps for fintech: real-time trading interfaces and payment systems that move real money.',
+    primary: 'See my work',
+    secondary: 'Get in touch',
+    photoAlt: 'Portrait of Goh Khian Meng',
+    stats: [
+      { value: '6+', label: 'years building for the web' },
+      { value: 'RM 1M+', label: 'monthly revenue on a gateway I built' },
+      { value: '160+', label: 'views in a real-time trading PWA' },
+      { value: '10', label: 'languages shipped with i18n' },
+    ],
+  },
+  about: {
+    eyebrow: 'About',
+    title: 'Frontend first, full stack when it counts.',
+    body: [
+      "I'm a frontend developer from Johor Bahru, Malaysia. Most of my six years have been in fintech, where a laggy price or a double-credited payment is a real problem, so I care a lot about reliability as well as polish.",
+      "My main tools are Vue 3 and TypeScript, and I'm comfortable on the back end with PHP (Laravel, ThinkPHP), MySQL and Redis. I've also led small teams as a project manager, from gathering requirements to shipping to production.",
+    ],
+    principlesTitle: 'How I work',
+    principles: [
+      {
+        title: 'Reliability by design',
+        text: 'Reconnecting sockets, idempotent payment callbacks, contract tests against the old system. Things should keep working when the network or the user does something odd.',
+      },
+      {
+        title: 'Product-minded',
+        text: 'I talk to stakeholders, break the work into tasks and own delivery, not just the ticket in front of me.',
+      },
+      {
+        title: 'AI-assisted, human-verified',
+        text: 'I use Claude Code and Codex every day. I plan the architecture, review every change and prove the result with tests.',
+      },
+    ],
+    facts: [
+      { label: 'Based in', value: 'Johor Bahru, Malaysia (GMT+8)' },
+      { label: 'Open to', value: 'Singapore · Malaysia · Remote' },
+      { label: 'Languages', value: 'Mandarin (native), basic English & Malay' },
+      { label: 'Education', value: 'Diploma in Computer Science, Southern University College' },
+    ],
+  },
+  experience: {
+    eyebrow: 'Experience',
+    title: 'Where I have worked',
+    jobs: [
+      {
+        role: 'Frontend Developer (Full Stack)',
+        company: 'EOS INNO Technology Enterprise',
+        place: 'Johor, Malaysia',
+        period: 'Mar 2025 – Present',
+        points: [
+          'Led the AI-driven development of a mobile-first, real-time crypto trading PWA in Vue 3, TypeScript, Vite and Pinia: 160+ views, 10 languages, light and dark themes. It passed internal product testing.',
+          'Built the real-time data layer: WebSocket auto-reconnect with exponential backoff and resubscription, a Web Worker clock so heartbeats survive background tabs, and 100 ms batched market updates to cut re-renders.',
+          'Migrated a legacy system from ThinkPHP 3.2 to 8.1 (PHP 8.4) with zero breaking changes to external APIs, verified by contract replay tests; 20–30% faster.',
+          "Set up the team's AI development workflow: an agent rulebook, spec → decision → summary docs and reusable agent skills.",
+        ],
+        tags: ['Vue 3', 'TypeScript', 'WebSocket', 'PWA', 'ThinkPHP 8'],
+      },
+      {
+        role: 'Frontend Developer (Full Stack)',
+        company: 'Perfso Technology',
+        place: 'Johor, Malaysia',
+        period: 'Nov 2020 – Feb 2025',
+        points: [
+          'Built a payment gateway end to end for the Vietnam market (Laravel back office, Vue payment pages), from kickoff to production in under 2 months. It grew to over RM 1M in monthly revenue.',
+          'Wrote the payment callback handling with JWT + MD5 signature checks, row locking and idempotent processing: a duplicate callback never credits an order twice, and no payment data was lost in production.',
+          'Project manager on selected projects, leading 2 developers from requirements to production.',
+          'Built FaceShort, a short-video app, in a 3-person team with Uni-app and Vue, and published it on the App Store.',
+        ],
+        tags: ['Vue', 'Laravel', 'Payments', 'Uni-app', 'Project management'],
+      },
+      {
+        role: 'Programmer',
+        company: 'WeShare Internet Technology',
+        place: 'Johor Bahru, Malaysia',
+        period: 'Feb 2020 – Nov 2020',
+        points: [
+          'Taught myself Flutter and Firebase to build the company mobile app, and led planning and scope discussions with management.',
+        ],
+        tags: ['Flutter', 'Firebase'],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: 'Projects',
+    title: 'Selected work',
+    intro: 'Company products are private, so the first three are described rather than linked. The AI chat demos are open source, with live demos you can try.',
+    items: [
+      {
+        title: 'Real-time crypto trading PWA',
+        kind: 'Company product · Lead frontend',
+        summary:
+          'A mobile-first trading app with spot, futures and time-based trading, demo accounts, K-line charts with indicators and drawing tools, earn products, KYC, deposits and withdrawals.',
+        points: [
+          '160+ views, 10 languages, light & dark themes',
+          'Self-healing WebSocket layer with Web Worker heartbeats',
+          'Batched market updates for smooth order books and charts',
+        ],
+        tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'WebSocket'],
+        featured: true,
+      },
+      {
+        title: 'Payment gateway',
+        kind: 'Company product · Full stack',
+        summary:
+          'Bank transfer with proof-of-payment upload and QR payments for the Vietnam market, with an admin back office.',
+        points: ['Kickoff to production in < 2 months', 'Over RM 1M in monthly revenue', 'Idempotent, signed callbacks'],
+        tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
+      },
+      {
+        title: 'ThinkPHP 3.2 → 8.1 migration',
+        kind: 'Company project · AI-assisted',
+        summary:
+          'Moved a legacy trading back end to modern PHP without breaking a single external API or WebSocket message.',
+        points: ['Contract replay tests against the old system', '20–30% faster, many legacy bugs fixed'],
+        tags: ['PHP 8.4', 'ThinkPHP 8', 'Testing'],
+      },
+      {
+        title: 'AI chat demo · Vue',
+        kind: 'Open source',
+        summary:
+          'A streaming AI chat front end: SSE over fetch, Markdown, code and KaTeX rendering, stop and retry, rate limits and a fault-injection mock server.',
+        points: ['Runs fully in the browser'],
+        tags: ['Vue 3', 'TypeScript', 'SSE'],
+        links: [
+          { label: 'Live demo', href: 'https://alien0728.github.io/ai-chat-demo/' },
+          { label: 'Source', href: 'https://github.com/Alien0728/ai-chat-demo' },
+        ],
+      },
+      {
+        title: 'AI chat demo · React',
+        kind: 'Open source',
+        summary: 'The same streaming chat rebuilt in React 19 + TypeScript, to compare the two frameworks side by side.',
+        points: ['Same features, same mock server'],
+        tags: ['React 19', 'TypeScript', 'SSE'],
+        links: [
+          { label: 'Live demo', href: 'https://alien0728.github.io/ai-chat-demo-react/' },
+          { label: 'Source', href: 'https://github.com/Alien0728/ai-chat-demo-react' },
+        ],
+      },
+      {
+        title: 'FaceShort',
+        kind: 'Mobile app · Team of 3',
+        summary: 'A short-video app built with Uni-app and Vue web views, published on the App Store.',
+        points: ['Cross-platform app and in-app pages'],
+        tags: ['Uni-app', 'Vue'],
+      },
+    ],
+  },
+  skills: {
+    eyebrow: 'Skills',
+    title: 'What I work with',
+    groups: [
+      {
+        name: 'Front end',
+        items: ['Vue 3', 'TypeScript', 'JavaScript', 'Vue 2', 'Pinia', 'Vuex', 'Vue Router', 'Vite', 'Webpack', 'UnoCSS', 'Sass', 'PWA'],
+      },
+      { name: 'Back end', items: ['PHP 8', 'Laravel', 'ThinkPHP 8', 'MySQL', 'Redis', 'Queues', 'REST APIs', 'WebSocket', 'AWS S3'] },
+      {
+        name: 'Expertise',
+        items: ['Real-time data', 'Payment integration', 'i18n', 'Responsive design', 'Performance', 'Legacy migration'],
+      },
+      { name: 'Mobile', items: ['Uni-app', 'Flutter', 'Firebase'] },
+      { name: 'Tools & AI', items: ['Claude Code', 'Codex', 'Git', 'Docker', 'CI', 'Agile'] },
+    ],
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: "Let's build something together.",
+    text: "I'm looking for frontend (Vue.js) or frontend-focused full stack roles in Singapore, Malaysia or remote. I can start right away, and I'm happy to relocate.",
+    emailLabel: 'Email me',
+    location: 'Johor Bahru, Malaysia · GMT+8',
+  },
+  footer: { built: 'Built with Vue 3, TypeScript and Vite.', source: 'View source' },
+}
+
+const zh: Content = {
+  meta: {
+    title: 'Goh Khian Meng — 前端开发工程师（Vue.js）',
+    description:
+      '6 年多经验的前端开发工程师，专注金融科技。Vue 3 + TypeScript，实时交易界面与支付系统。人在新山，求职新加坡、马来西亚或远程岗位。',
+  },
+  nav: [
+    { id: 'about', label: '关于' },
+    { id: 'experience', label: '经历' },
+    { id: 'projects', label: '项目' },
+    { id: 'skills', label: '技能' },
+    { id: 'contact', label: '联系' },
+  ],
+  ui: {
+    skip: '跳到正文',
+    menu: '打开菜单',
+    close: '关闭菜单',
+    themeToLight: '切换到浅色主题',
+    themeToDark: '切换到深色主题',
+    langSwitch: 'EN',
+    langSwitchLabel: 'Switch to English',
+    copy: '复制邮箱',
+    copied: '已复制！',
+  },
+  hero: {
+    status: '随时到岗 · 新加坡、马来西亚或远程',
+    hello: '你好，我是',
+    name: 'Goh Khian Meng',
+    role: '前端开发工程师 · Vue 3 + TypeScript',
+    tagline: '我为金融科技打造快速、稳定的 Web 应用：实时交易界面，以及处理真金白银的支付系统。',
+    primary: '看看我的作品',
+    secondary: '联系我',
+    photoAlt: 'Goh Khian Meng 的照片',
+    stats: [
+      { value: '6+', label: '年 Web 开发经验' },
+      { value: 'RM 1M+', label: '我开发的支付网关每月收益' },
+      { value: '160+', label: '个页面的实时交易 PWA' },
+      { value: '10', label: '种语言（i18n）' },
+    ],
+  },
+  about: {
+    eyebrow: '关于我',
+    title: '以前端为主，需要时也能做全栈。',
+    body: [
+      '我是来自马来西亚新山的前端开发工程师。6 年多的经验里，大部分时间在做金融科技产品。在这个领域，行情卡顿或重复入账都是真问题，所以我既在意界面打磨，也在意稳定可靠。',
+      '我的主力是 Vue 3 和 TypeScript，后端也能用 PHP（Laravel、ThinkPHP）、MySQL 和 Redis。我也担任过项目经理，带小团队从收集需求一路做到上线。',
+    ],
+    principlesTitle: '我的做事方式',
+    principles: [
+      {
+        title: '把稳定性设计进去',
+        text: '断线自动重连、幂等的支付回调、和旧系统逐条比对的回放测试。网络出状况、用户操作不按常理时，系统也要能正常工作。',
+      },
+      {
+        title: '有产品思维',
+        text: '我会和需求方沟通、拆分任务并负责交付，而不只是完成眼前的工单。',
+      },
+      {
+        title: '用 AI 开发，由人把关',
+        text: '我每天用 Claude Code 和 Codex。由我规划架构、审核每一次改动，并用测试验证结果。',
+      },
+    ],
+    facts: [
+      { label: '所在地', value: '马来西亚新山（GMT+8）' },
+      { label: '求职地区', value: '新加坡 · 马来西亚 · 远程' },
+      { label: '语言', value: '中文母语，英语和马来语能简单沟通' },
+      { label: '学历', value: '南方大学学院 计算机科学文凭' },
+    ],
+  },
+  experience: {
+    eyebrow: '工作经历',
+    title: '我待过的公司',
+    jobs: [
+      {
+        role: '前端开发工程师（全栈）',
+        company: 'EOS INNO Technology Enterprise',
+        place: '马来西亚柔佛',
+        period: '2025 年 3 月 – 至今',
+        points: [
+          '主导用 AI 开发移动端优先的实时加密货币交易 PWA（Vue 3、TypeScript、Vite、Pinia）：160+ 个页面、10 种语言、深色 / 浅色主题，已通过产品内部测试。',
+          '搭建实时数据层：WebSocket 按指数退避自动重连并恢复订阅；用 Web Worker 计时，让后台标签页的心跳不被限速；行情每 100 毫秒批量处理，减少重复渲染。',
+          '把老系统从 ThinkPHP 3.2 迁移到 8.1（PHP 8.4），对外 API 零改动，用回放测试和旧系统逐条比对验证；性能提升 20–30%。',
+          '建立团队的 AI 开发流程：AI agent 规则文件、“需求设计 → 决策 → 总结”文档，以及可复用的 agent skill。',
+        ],
+        tags: ['Vue 3', 'TypeScript', 'WebSocket', 'PWA', 'ThinkPHP 8'],
+      },
+      {
+        role: '前端开发工程师（全栈）',
+        company: 'Perfso Technology',
+        place: '马来西亚柔佛',
+        period: '2020 年 11 月 – 2025 年 2 月',
+        points: [
+          '从零开发面向越南市场的支付网关（Laravel 管理后台、Vue 支付页面），不到 2 个月从立项到上线，后来平台每月收益超过 100 万马币。',
+          '编写支付回调处理：JWT + MD5 签名验证、行锁和幂等处理，重复回调不会重复入账，上线后支付数据零丢失。',
+          '在部分项目中担任项目经理，带领 2 名开发从需求做到上线。',
+          '在 3 人团队中用 Uni-app 和 Vue 开发短视频 App FaceShort，并上架 App Store。',
+        ],
+        tags: ['Vue', 'Laravel', '支付', 'Uni-app', '项目管理'],
+      },
+      {
+        role: '程序员',
+        company: 'WeShare Internet Technology',
+        place: '马来西亚新山',
+        period: '2020 年 2 月 – 2020 年 11 月',
+        points: ['自学 Flutter 和 Firebase 开发公司 App，并负责和管理层讨论项目规划与范围。'],
+        tags: ['Flutter', 'Firebase'],
+      },
+    ],
+  },
+  projects: {
+    eyebrow: '项目',
+    title: '代表作品',
+    intro: '公司产品不公开，所以前三个只做介绍、没有链接。AI 聊天 demo 是开源的，可以直接在线试用。',
+    items: [
+      {
+        title: '实时加密货币交易 PWA',
+        kind: '公司产品 · 前端负责人',
+        summary: '移动端优先的交易 App：现货、合约和时间周期交易、模拟盘、带指标和画线工具的 K 线图、理财产品、KYC、充值提现。',
+        points: ['160+ 个页面、10 种语言、深色 / 浅色主题', '能自我恢复的 WebSocket 层，Web Worker 心跳', '行情批量更新，盘口和 K 线更流畅'],
+        tags: ['Vue 3', 'TypeScript', 'Vite', 'Pinia', 'WebSocket'],
+        featured: true,
+      },
+      {
+        title: '支付网关',
+        kind: '公司产品 · 全栈',
+        summary: '面向越南市场的银行转账（上传付款凭证）和 QR 码支付，以及管理后台。',
+        points: ['不到 2 个月从立项到上线', '每月收益超过 100 万马币', '签名验证、幂等的支付回调'],
+        tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
+      },
+      {
+        title: 'ThinkPHP 3.2 → 8.1 迁移',
+        kind: '公司项目 · AI 辅助',
+        summary: '把老旧的交易后端升级到现代 PHP，对外 API 和 WebSocket 消息一条都没改。',
+        points: ['和旧系统逐条比对的回放测试', '性能提升 20–30%，修复大量遗留 bug'],
+        tags: ['PHP 8.4', 'ThinkPHP 8', '测试'],
+      },
+      {
+        title: 'AI 聊天 demo · Vue',
+        kind: '开源',
+        summary: '流式 AI 聊天前端：基于 fetch 的 SSE、Markdown / 代码 / KaTeX 渲染、停止和重试、限流，以及可注入故障的 mock 服务。',
+        points: ['完全在浏览器里运行'],
+        tags: ['Vue 3', 'TypeScript', 'SSE'],
+        links: [
+          { label: '在线 demo', href: 'https://alien0728.github.io/ai-chat-demo/' },
+          { label: '源码', href: 'https://github.com/Alien0728/ai-chat-demo' },
+        ],
+      },
+      {
+        title: 'AI 聊天 demo · React',
+        kind: '开源',
+        summary: '用 React 19 + TypeScript 重写同一个流式聊天，方便对比两个框架。',
+        points: ['相同功能、相同 mock 服务'],
+        tags: ['React 19', 'TypeScript', 'SSE'],
+        links: [
+          { label: '在线 demo', href: 'https://alien0728.github.io/ai-chat-demo-react/' },
+          { label: '源码', href: 'https://github.com/Alien0728/ai-chat-demo-react' },
+        ],
+      },
+      {
+        title: 'FaceShort',
+        kind: '移动 App · 3 人团队',
+        summary: '用 Uni-app 和 Vue 内嵌页面开发的短视频 App，已上架 App Store。',
+        points: ['跨平台 App 和 App 内页面'],
+        tags: ['Uni-app', 'Vue'],
+      },
+    ],
+  },
+  skills: {
+    eyebrow: '技能',
+    title: '我常用的技术',
+    groups: [
+      {
+        name: '前端',
+        items: ['Vue 3', 'TypeScript', 'JavaScript', 'Vue 2', 'Pinia', 'Vuex', 'Vue Router', 'Vite', 'Webpack', 'UnoCSS', 'Sass', 'PWA'],
+      },
+      { name: '后端', items: ['PHP 8', 'Laravel', 'ThinkPHP 8', 'MySQL', 'Redis', '队列', 'REST API', 'WebSocket', 'AWS S3'] },
+      { name: '专长', items: ['实时数据', '支付对接', '多语言 i18n', '响应式设计', '性能优化', '老系统迁移'] },
+      { name: '移动端', items: ['Uni-app', 'Flutter', 'Firebase'] },
+      { name: '工具与 AI', items: ['Claude Code', 'Codex', 'Git', 'Docker', 'CI', '敏捷开发'] },
+    ],
+  },
+  contact: {
+    eyebrow: '联系',
+    title: '一起做点好东西吧。',
+    text: '我正在寻找新加坡、马来西亚或远程的前端（Vue.js）岗位，或偏前端的全栈岗位。随时可以到岗，也愿意搬迁。',
+    emailLabel: '发邮件给我',
+    location: '马来西亚新山 · GMT+8',
+  },
+  footer: { built: '使用 Vue 3、TypeScript 和 Vite 构建。', source: '查看源码' },
+}
+
+export const content: Record<Locale, Content> = { en, zh }
