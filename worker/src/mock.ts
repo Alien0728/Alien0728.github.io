@@ -36,7 +36,7 @@ export async function* streamMock(req: AskRequest, signal: AbortSignal): AsyncGe
     yield { type: 'text', data: { text: answer.slice(i, Math.min(i + 6, stopAt)) } }
     await sleep(25, signal)
     if (i === 42) {
-      for (const doc of [0, docs.length - 2]) {
+      for (const doc of [0, docs.findIndex((d) => d.href === '#skills')]) {
         yield { type: 'source', data: { doc, title: docs[doc]!.title, href: docs[doc]!.href } }
       }
     }

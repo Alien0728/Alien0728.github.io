@@ -159,6 +159,8 @@ describe('knowledge', () => {
     expect(en.at(-1)!.text).toContain('gkhianmeng@gmail.com')
     expect(en.some((d) => d.title === 'Experience · Perfso Technology')).toBe(true)
     expect(zh.some((d) => d.title === '经历 · Perfso Technology')).toBe(true)
+    expect(en.find((d) => d.title === 'FAQ')!.text).toContain('permanent, full-time roles only')
+    expect(zh.find((d) => d.title === '常见问题')!.text).toContain('随时到岗')
   })
 })
 
