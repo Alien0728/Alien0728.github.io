@@ -56,6 +56,9 @@ async function copyEmail() {
               <a class="icon-btn" :href="links.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
                 <AppIcon name="linkedin" />
               </a>
+              <a class="icon-btn" :href="t.contact.resume" download :aria-label="t.contact.resumeLabel" :title="t.contact.resumeLabel">
+                <AppIcon name="download" />
+              </a>
             </div>
           </div>
         </div>
@@ -218,6 +221,10 @@ async function copyEmail() {
             <a class="btn btn--light" :href="`mailto:${links.email}`">
               <AppIcon name="mail" :size="16" />
               {{ t.contact.emailLabel }}
+            </a>
+            <a class="btn btn--outline-light" :href="t.contact.resume" download>
+              <AppIcon name="download" :size="16" />
+              {{ t.contact.resumeLabel }}
             </a>
             <button class="btn btn--outline-light" type="button" @click="copyEmail">
               <AppIcon :name="copied ? 'check' : 'copy'" :size="16" />

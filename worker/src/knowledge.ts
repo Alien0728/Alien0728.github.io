@@ -2,6 +2,7 @@
 // The site and the assistant share one source, so editing the site updates the answers too.
 import { content, links } from '../../src/content'
 import type { AskLang } from '../../src/ask/protocol'
+import { ASSISTANT_ONLY } from './assistant-only'
 
 export interface KnowledgeDoc {
   /** Shown to visitors as the source of an answer, e.g. "Experience · Perfso Technology". */
@@ -44,6 +45,8 @@ const PRESENT: Record<string, string> = {
   own: 'owns',
   review: 'reviews',
   prove: 'proves',
+  write: 'writes',
+  check: 'checks',
 }
 
 /** "I plan X, review Y and prove Z" becomes "Khian Meng plans X, reviews Y and proves Z". */
@@ -137,6 +140,8 @@ function build(lang: AskLang): KnowledgeDoc[] {
       `Email: ${links.email}`,
       `LinkedIn: ${links.linkedin}`,
       `GitHub: ${links.github}`,
+      `${t.contact.resumeLabel}: https://alien0728.github.io${t.contact.resume}`,
+      ...ASSISTANT_ONLY[lang],
     ),
   }
 

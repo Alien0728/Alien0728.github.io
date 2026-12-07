@@ -83,6 +83,9 @@ export interface Content {
     title: string
     text: string
     emailLabel: string
+    /** The résumé PDF in public/, without the phone number. */
+    resume: string
+    resumeLabel: string
     location: string
   }
   footer: { built: string; source: string }
@@ -321,11 +324,14 @@ const en: Content = {
         q: 'When can you start?',
         a: 'I left EOS INNO Technology Enterprise in December 2026 and can start immediately, with no notice period.',
       },
+      { q: 'Why did you leave EOS INNO?', a: 'I left because EOS INNO Technology Enterprise closed down.' },
       {
         q: 'Can you work in Singapore?',
-        a: "I'm willing to relocate to Singapore. I don't hold an Employment Pass yet, so working there would need an Employment Pass or S Pass sponsored by the employer.",
+        a: "I'm willing to relocate to Singapore and happy to work in the office every day, hybrid or remote. I don't hold an Employment Pass yet, so working there would need an Employment Pass or S Pass sponsored by the employer.",
       },
       { q: 'What kind of role are you looking for?', a: "I'm looking for permanent, full-time roles only, not contract roles." },
+      { q: 'How long have you used Vue?', a: "I've used Vue for more than five years." },
+      { q: 'Do you write automated tests?', a: 'Yes. I write unit tests and check AI-written code with tests too.' },
       { q: 'What time zone are you in?', a: "I'm based in Johor Bahru, on GMT+8, the same time zone as Singapore." },
     ],
   },
@@ -334,6 +340,8 @@ const en: Content = {
     title: "Let's build something together.",
     text: "I'm looking for frontend (Vue.js) or frontend-focused full stack roles in Singapore, Malaysia or remote. I can start right away, and I'm happy to relocate.",
     emailLabel: 'Email me',
+    resume: '/Goh_Khian_Meng_Resume.pdf',
+    resumeLabel: 'Download CV (PDF)',
     location: 'Johor Bahru, Malaysia · GMT+8',
   },
   footer: { built: 'Built with Vue 3, TypeScript and Vite.', source: 'View source' },
@@ -543,11 +551,14 @@ const zh: Content = {
     title: '招聘方常问的几件事',
     items: [
       { q: '什么时候可以到岗？', a: '我已于 2026 年 12 月从 EOS INNO Technology Enterprise 离职，可以随时到岗，没有通知期。' },
+      { q: '为什么离开 EOS INNO？', a: '我离开是因为 EOS INNO Technology Enterprise 已经关闭。' },
       {
         q: '可以在新加坡工作吗？',
-        a: '我愿意搬到新加坡工作。我目前还没有 Employment Pass，在新加坡工作需要雇主担保申请 Employment Pass 或 S Pass。',
+        a: '我愿意搬到新加坡工作，每天到公司上班、混合办公或远程都可以。我目前还没有 Employment Pass，在新加坡工作需要雇主担保申请 Employment Pass 或 S Pass。',
       },
       { q: '考虑什么类型的职位？', a: '我只考虑正式的全职职位，不考虑合同制职位。' },
+      { q: '用 Vue 多久了？', a: '我使用 Vue 已经超过 5 年。' },
+      { q: '会写自动化测试吗？', a: '会。我会写单元测试，用 AI 写的代码也会用测试验证。' },
       { q: '在哪个时区？', a: '我在新山，和新加坡同属 GMT+8 时区。' },
     ],
   },
@@ -556,6 +567,8 @@ const zh: Content = {
     title: '一起做点好东西吧。',
     text: '我正在寻找新加坡、马来西亚或远程的前端（Vue.js）岗位，或偏前端的全栈岗位。随时可以到岗，也愿意搬迁。',
     emailLabel: '发邮件给我',
+    resume: '/Goh_Khian_Meng_Resume_CN.pdf',
+    resumeLabel: '下载简历（PDF）',
     location: '马来西亚新山 · GMT+8',
   },
   footer: { built: '使用 Vue 3、TypeScript 和 Vite 构建。', source: '查看源码' },
