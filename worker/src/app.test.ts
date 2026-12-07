@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createApp, type Env } from './app'
 import { buildParams, docsLang, MODEL } from './claude'
 import { knowledge, thirdPersonEn, thirdPersonZh } from './knowledge'
+import { systemPrompt } from './prompt'
 
 const ORIGIN = 'https://alien0728.github.io'
 const app = createApp()
@@ -251,5 +252,13 @@ describe('buildParams', () => {
     expect(a.system).toBe(b.system)
     const docsOnly = (p: typeof a) => JSON.stringify((p.messages[0]!.content as unknown[]).slice(0, -1))
     expect(docsOnly(a)).toBe(docsOnly(b))
+  })
+})
+
+describe('systemPrompt', () => {
+  it('gives off-topic messages a fixed reply that suggests the first suggestion chip', () => {
+    const prompt = systemPrompt('en')
+    expect(prompt).toContain('I can only answer questions about Khian Meng. You could ask: "What fintech products has Khian Meng built?"')
+    expect(prompt).toContain('我只回答关于健明的问题。你可以问：“健明做过哪些金融科技产品？”')
   })
 })
