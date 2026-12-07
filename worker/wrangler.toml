@@ -4,6 +4,10 @@ name = "ask-me"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
+# The site calls ask-me.<subdomain>.workers.dev. Per-version preview URLs stay off: each one would be
+# another public address that spends the API key.
+workers_dev = true
+preview_urls = false
 
 [vars]
 # Pages allowed to call /api/ask (comma separated). The dev server origins are for local testing.
