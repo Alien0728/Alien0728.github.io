@@ -14,16 +14,57 @@ export interface KnowledgeDoc {
 const lines = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join('\n')
 const bullets = (items: string[]) => items.map((i) => `- ${i}`).join('\n')
 
-/**
- * The Chinese site speaks as "我". Answers quote the documents (citations), so rewrite them in the
- * third person here: "由我完成" becomes "由 Khian Meng 完成". "自我恢复" (self-healing) is not a pronoun.
- */
+/** What the assistant calls Khian Meng in each language. */
+export const NAME: Record<AskLang, string> = { en: 'Khian Meng', zh: '健明' }
+
+// The site speaks in the first person ("I", "我"). Answers quote the documents (citations), so the
+// documents are rewritten in the third person here, or the quotes come out as "I built…".
+
+/** "由我完成" becomes "由健明完成". "自我恢复" (self-healing) is not a pronoun. */
 export function thirdPersonZh(text: string): string {
+  return text.replace(/(?<!自)我/g, NAME.zh)
+}
+
+// Present-tense verbs that follow "I" on the site, including ones joined by "," or "and"
+// ("I plan the architecture, review every change and prove…"). Past tense and "can" need no change.
+const PRESENT: Record<string, string> = {
+  build: 'builds',
+  care: 'cares',
+  talk: 'talks',
+  use: 'uses',
+  plan: 'plans',
+  work: 'works',
+  break: 'breaks',
+  own: 'owns',
+  review: 'reviews',
+  prove: 'proves',
+}
+
+/** "I plan X, review Y and prove Z" becomes "Khian Meng plans X, reviews Y and proves Z". */
+function conjugate(sentence: string): string {
+  const m = /\bI (\w+)/.exec(sentence)
+  if (!m || !PRESENT[m[1]!]) return sentence
+  const after = sentence
+    .slice(m.index + m[0].length)
+    .replace(/(, | and )(\w+)\b/g, (all, sep: string, word: string) => (PRESENT[word] ? sep + PRESENT[word] : all))
+  return `${sentence.slice(0, m.index)}${NAME.en} ${PRESENT[m[1]!]}${after}`
+}
+
+/** "I'm a frontend developer" becomes "Khian Meng is a frontend developer", and so on. */
+export function thirdPersonEn(text: string): string {
+  const n = NAME.en
   return text
-    .replace(/(?<!自)我/g, ' Khian Meng ')
-    .replace(/ {2,}/g, ' ')
-    .replace(/(^|\n|[，。：；、（「“‘]) /g, '$1')
-    .replace(/ (?=[，。：；、）」”’]|\n|$)/g, '')
+    .split(/(?<=[.!?\n])/)
+    .map(conjugate)
+    .join('')
+    .replace(/\bTaught myself\b/g, 'Independently learned')
+    .replace(/\bI'm\b/g, `${n} is`)
+    .replace(/\bI've\b/g, `${n} has`)
+    .replace(/\bI'd\b/g, `${n} would`)
+    .replace(/\bI\b/g, n)
+    .replace(/\b[Mm]y\b/g, `${n}'s`)
+    .replace(/\bmyself\b/g, 'personally')
+    .replace(/\bme\b/g, n)
 }
 
 function build(lang: AskLang): KnowledgeDoc[] {
@@ -36,6 +77,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
     href: '#about',
     text: lines(
       `${t.hero.name}: ${t.hero.role}`,
+      zh && `中文名：${NAME.zh}（英文名 ${NAME.en}）`,
       t.hero.status,
       t.hero.tagline,
       '',
@@ -92,7 +134,8 @@ function build(lang: AskLang): KnowledgeDoc[] {
   }
 
   const docs = [profile, ...jobs, ...projects, skills, contact]
-  return zh ? docs.map((d) => ({ ...d, text: thirdPersonZh(d.text) })) : docs
+  const rewrite = zh ? thirdPersonZh : thirdPersonEn
+  return docs.map((d) => ({ ...d, text: rewrite(d.text) }))
 }
 
 const cache: Partial<Record<AskLang, KnowledgeDoc[]>> = {}

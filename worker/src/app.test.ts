@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createApp, type Env } from './app'
 import { buildParams, docsLang, MODEL } from './claude'
-import { knowledge, thirdPersonZh } from './knowledge'
+import { knowledge, thirdPersonEn, thirdPersonZh } from './knowledge'
 
 const ORIGIN = 'https://alien0728.github.io'
 const app = createApp()
@@ -139,22 +139,47 @@ describe('knowledge', () => {
 })
 
 describe('thirdPersonZh', () => {
-  it('rewrites 我 as Khian Meng without stray spaces, but keeps 自我', () => {
-    expect(thirdPersonZh('前后端基本都由我完成：Vue 支付页面')).toBe('前后端基本都由 Khian Meng 完成：Vue 支付页面')
-    expect(thirdPersonZh('我是来自马来西亚新山的前端开发工程师。')).toBe('Khian Meng 是来自马来西亚新山的前端开发工程师。')
-    expect(thirdPersonZh('Redis。我也担任过项目经理')).toBe('Redis。Khian Meng 也担任过项目经理')
+  it('rewrites 我 as 健明, but keeps 自我', () => {
+    expect(thirdPersonZh('前后端基本都由我完成：Vue 支付页面')).toBe('前后端基本都由健明完成：Vue 支付页面')
+    expect(thirdPersonZh('我是来自马来西亚新山的前端开发工程师。')).toBe('健明是来自马来西亚新山的前端开发工程师。')
+    expect(thirdPersonZh('Redis。我也担任过项目经理')).toBe('Redis。健明也担任过项目经理')
     expect(thirdPersonZh('能自我恢复的 WebSocket 层')).toBe('能自我恢复的 WebSocket 层')
   })
 
-  it('leaves no first person in the Chinese documents', () => {
+  it('leaves no first person in the Chinese documents, and gives both names', () => {
     for (const doc of knowledge('zh')) expect(doc.text.replace(/自我/g, '')).not.toContain('我')
+    expect(knowledge('zh')[0]!.text).toContain('中文名：健明（英文名 Khian Meng）')
+  })
+})
+
+describe('thirdPersonEn', () => {
+  it('rewrites the first person with matching verbs', () => {
+    expect(thirdPersonEn("I'm a frontend developer from Johor Bahru")).toBe('Khian Meng is a frontend developer from Johor Bahru')
+    expect(thirdPersonEn('so I care a lot about reliability')).toBe('so Khian Meng cares a lot about reliability')
+    expect(thirdPersonEn('Most of my six years')).toBe("Most of Khian Meng's six years")
+    expect(thirdPersonEn("I can start right away, and I'm happy to relocate.")).toBe(
+      'Khian Meng can start right away, and Khian Meng is happy to relocate.',
+    )
+    expect(thirdPersonEn('RM 1M+ monthly revenue on a gateway I built')).toBe('RM 1M+ monthly revenue on a gateway Khian Meng built')
+    expect(thirdPersonEn('Taught myself Flutter and Firebase')).toBe('Independently learned Flutter and Firebase')
+    expect(thirdPersonEn('the complex back-end logic myself')).toBe('the complex back-end logic personally')
+    expect(thirdPersonEn('I plan the architecture, review every change and prove the result with tests.')).toBe(
+      'Khian Meng plans the architecture, reviews every change and proves the result with tests.',
+    )
+    expect(thirdPersonEn('I talk to stakeholders, break the work into tasks and own delivery, not just the ticket in front of me.')).toBe(
+      'Khian Meng talks to stakeholders, breaks the work into tasks and owns delivery, not just the ticket in front of Khian Meng.',
+    )
+  })
+
+  it('leaves no first person in the English documents', () => {
+    for (const doc of knowledge('en')) expect(doc.text).not.toMatch(/\b(I|I'm|I've|my|My|me|myself)\b/)
   })
 })
 
 describe('docsLang', () => {
   const req = (lang: 'en' | 'zh', content: string) => ({ lang, messages: [{ role: 'user' as const, content }] })
   it('answers from the documents in the language of the question', () => {
-    expect(docsLang(req('en', 'Khian Meng 会 React 吗？'))).toBe('zh')
+    expect(docsLang(req('en', '健明会 React 吗？'))).toBe('zh')
     expect(docsLang(req('zh', 'Does Khian Meng know React?'))).toBe('en')
     expect(docsLang(req('zh', '???'))).toBe('zh')
   })
