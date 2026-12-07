@@ -7,7 +7,7 @@ import { FAQ } from './faq'
 export interface KnowledgeDoc {
   /** Shown to visitors as the source of an answer, e.g. "Experience · Perfso Technology". */
   title: string
-  /** The section of the site the source links to. */
+  /** Where the source links to on the site: the job or project card itself, or a whole section. */
   href: string
   text: string
 }
@@ -101,7 +101,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
 
   const jobs = t.experience.jobs.map<KnowledgeDoc>((job) => ({
     title: `${section('experience')} · ${job.company}`,
-    href: '#experience',
+    href: `#${job.id}`,
     text: lines(
       `${job.role}, ${job.company} (${job.place})`,
       job.period,
@@ -112,7 +112,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
 
   const projects = t.projects.items.map<KnowledgeDoc>((p) => ({
     title: `${section('projects')} · ${p.title}`,
-    href: '#projects',
+    href: `#${p.id}`,
     text: lines(
       `${p.title} (${p.kind})`,
       p.summary,

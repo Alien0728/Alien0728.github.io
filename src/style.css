@@ -276,6 +276,29 @@ button {
   animation-play-state: paused;
 }
 
+/* The assistant's sources link to one job or project card: flash it so it's clear which. */
+/* Show a linked card at once: mid-reveal it sits 18px low, so the jump would stop short of it. */
+.reveal:target {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.timeline__item:target > .card,
+.project:target {
+  animation: target-flash 2s ease-out;
+}
+@keyframes target-flash {
+  from,
+  40% {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  to {
+    outline: 2px solid transparent;
+    outline-offset: 4px;
+  }
+}
+
 /* ---------- Sections ---------- */
 .section {
   padding: 112px 0;

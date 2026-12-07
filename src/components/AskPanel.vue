@@ -130,7 +130,8 @@ function onSourceClick(e: MouseEvent, href: string) {
   e.preventDefault()
   emit('close')
   void nextTick(() => {
-    history.pushState(null, '', href)
+    // location.hash, not pushState: it also sets :target, which highlights the card.
+    location.hash = href
     document.getElementById(href.slice(1))?.scrollIntoView()
   })
 }
