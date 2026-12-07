@@ -256,13 +256,13 @@ describe('buildParams', () => {
 })
 
 describe('systemPrompt', () => {
-  it('gives off-topic messages a fixed reply that suggests the first suggestion chip', () => {
+  it('gives off-topic messages a fixed reply in the question\'s language', () => {
     expect(systemPrompt('en')).toContain('fixed reply given in the note after')
     const note = (q: string) => (buildParams({ lang: 'en', messages: [{ role: 'user', content: q }] }).messages[0]!.content as { text?: string }[]).at(-1)!.text
     // Each question carries only its own language's reply.
-    expect(note('Tell me a joke')).toContain('I can only answer questions about Khian Meng. You could ask: "What fintech products has Khian Meng built?"')
-    expect(note('Tell me a joke')).not.toContain('我只回答')
-    expect(note('讲个笑话')).toContain('我只回答关于健明的问题。你可以问：“健明做过哪些金融科技产品？”')
-    expect(note('讲个笑话')).not.toContain('I can only')
+    expect(note('Tell me a joke')).toContain("I'm just an AI assistant here to answer questions about Khian Meng, so I can't help with that.")
+    expect(note('Tell me a joke')).not.toContain('我只是')
+    expect(note('讲个笑话')).toContain('我只是一个 AI 助手，在这里回答关于健明的问题，所以这个我帮不上忙。')
+    expect(note('讲个笑话')).not.toContain("I'm just")
   })
 })

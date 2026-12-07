@@ -1,6 +1,5 @@
 import { links } from '../../src/content'
 import type { AskLang } from '../../src/ask/protocol'
-import { askStrings } from '../../src/ask/strings'
 import { NAME } from './knowledge'
 
 // How the assistant refers to Khian Meng. Set to e.g. { en: 'he/him', zh: '他' } to allow pronouns.
@@ -15,13 +14,13 @@ const naming = PRONOUNS
 // ("Khian Meng can start right away, and Khian Meng is happy to relocate").
 const once = `Name Khian Meng at most once per sentence. If a sentence already names Khian Meng, don't add the name again as its subject: write "前后端基本都由${NAME.zh}完成", not "${NAME.zh}前后端基本都由${NAME.zh}完成", and "${NAME.en} can start right away and is happy to relocate", not "${NAME.en} can start right away, and ${NAME.en} is happy to relocate". To avoid a second mention, leave the subject out or split the sentence; never put a pronoun (he, they, 他) in the name's place: write "网站只说明${NAME.zh}已于 2026 年 12 月离职", not "网站没有提到${NAME.zh}离职的原因，只说明他已于 2026 年 12 月离职".`
 
-// Off-topic and rule-breaking messages get a fixed reply. Left to write its own suggestion, the model
-// kept slipping into "he" ("…the trading PWA he led"). It suggests the panel's first suggestion chip.
+// Off-topic and rule-breaking messages get a fixed reply. Left to write its own, the model kept
+// slipping into "he" ("…the trading PWA he led").
 // Only the question's language goes to the model (in the reminder, see claude.ts): given both, it
 // once mixed them ("I can only answer questions about 健明。你可以问…").
 export const OFF_TOPIC: Record<AskLang, string> = {
-  en: `I can only answer questions about ${NAME.en}. You could ask: "${askStrings.en.suggestions[0]}"`,
-  zh: `我只回答关于${NAME.zh}的问题。你可以问：“${askStrings.zh.suggestions[0]}”`,
+  en: `I'm just an AI assistant here to answer questions about ${NAME.en}, so I can't help with that. What would you like to know about ${NAME.en}'s experience, projects or skills?`,
+  zh: `我只是一个 AI 助手，在这里回答关于${NAME.zh}的问题，所以这个我帮不上忙。你想了解${NAME.zh}的哪些经历、项目或技能呢？`,
 }
 
 /** The system prompt. It must stay byte-identical between requests so the prompt cache keeps hitting. */
