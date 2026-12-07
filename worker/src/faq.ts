@@ -1,7 +1,7 @@
 import type { AskLang } from '../../src/ask/protocol'
 
 // Answers recruiters ask for that the site doesn't spell out. Written in the third person, because
-// the assistant quotes it. Keep every line true: the assistant treats it like the site itself.
+// the assistant copies its wording. Keep every line true: the assistant treats it like the site itself.
 // No "Topic:" labels in front of the lines: the model copies them into answers.
 export const FAQ: Record<AskLang, { title: string; items: string[] }> = {
   en: {
