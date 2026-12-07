@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { DocumentBlockParam, MessageParam } from '@anthropic-ai/sdk/resources/messages/messages'
-import type { AskEvent, AskRequest, AskStopReason } from '../../src/ask/protocol'
+import type { AskEvent, AskLang, AskRequest, AskStopReason } from '../../src/ask/protocol'
 import { toFailure } from './errors'
 import { knowledge } from './knowledge'
 import { systemPrompt } from './prompt'
@@ -8,16 +8,35 @@ import { systemPrompt } from './prompt'
 export const MODEL = 'claude-haiku-5-5'
 
 /**
+ * Which language's documents to answer from: the language of the latest question, so the model
+ * never has to translate quoted text. Falls back to the page language.
+ */
+export function docsLang(req: AskRequest): AskLang {
+  const question = req.messages[req.messages.length - 1]!.content
+  if (/[\u3400-\u9fff]/.test(question)) return 'zh'
+  if (/[a-z]{2,}/i.test(question)) return 'en'
+  return req.lang
+}
+
+const CONTEXT: Record<AskLang, string> = {
+  en: 'A section of Khian Meng\'s website, written by Khian Meng in the first person: "I" and "my" mean Khian Meng.',
+  zh: 'Khian Meng 个人网站的一个板块。',
+}
+
+/**
  * Builds the Messages API request. The documents go at the start of the first user message with a
  * cache breakpoint after the last one, so the system prompt and documents are cached together and
- * every later question in any conversation (in the same site language) reads them from the cache.
+ * every later question in any conversation (with the same page and question language) reads them
+ * from the cache.
  */
 export function buildParams(req: AskRequest) {
-  const docs = knowledge(req.lang)
+  const lang = docsLang(req)
+  const docs = knowledge(lang)
   const documents: DocumentBlockParam[] = docs.map((d, i) => ({
     type: 'document',
     source: { type: 'text', media_type: 'text/plain', data: d.text },
     title: d.title,
+    context: CONTEXT[lang],
     citations: { enabled: true },
     ...(i === docs.length - 1 && { cache_control: { type: 'ephemeral' as const } }),
   }))
@@ -43,7 +62,7 @@ function stopReason(reason: string | null): AskStopReason {
 
 export async function* streamClaude(req: AskRequest, apiKey: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
   const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 60_000 })
-  const docs = knowledge(req.lang)
+  const docs = knowledge(docsLang(req))
   const cited = new Set<number>()
 
   try {

@@ -14,6 +14,18 @@ export interface KnowledgeDoc {
 const lines = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join('\n')
 const bullets = (items: string[]) => items.map((i) => `- ${i}`).join('\n')
 
+/**
+ * The Chinese site speaks as "我". Answers quote the documents (citations), so rewrite them in the
+ * third person here: "由我完成" becomes "由 Khian Meng 完成". "自我恢复" (self-healing) is not a pronoun.
+ */
+export function thirdPersonZh(text: string): string {
+  return text
+    .replace(/(?<!自)我/g, ' Khian Meng ')
+    .replace(/ {2,}/g, ' ')
+    .replace(/(^|\n|[，。：；、（「“‘]) /g, '$1')
+    .replace(/ (?=[，。：；、）」”’]|\n|$)/g, '')
+}
+
 function build(lang: AskLang): KnowledgeDoc[] {
   const t = content[lang]
   const section = (id: string) => t.nav.find((n) => n.id === id)?.label ?? id
@@ -79,7 +91,8 @@ function build(lang: AskLang): KnowledgeDoc[] {
     ),
   }
 
-  return [profile, ...jobs, ...projects, skills, contact]
+  const docs = [profile, ...jobs, ...projects, skills, contact]
+  return zh ? docs.map((d) => ({ ...d, text: thirdPersonZh(d.text) })) : docs
 }
 
 const cache: Partial<Record<AskLang, KnowledgeDoc[]>> = {}
