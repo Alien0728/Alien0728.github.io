@@ -102,6 +102,28 @@ watch(
   { immediate: true },
 )
 
+// A phone keyboard covers the bottom of the screen without shrinking 100dvh (iOS Safari, and
+// Android Chrome by default), which hid the input behind it. While the panel is full-screen, size
+// it to the part of the screen that is still visible instead.
+const visible = ref<{ top: number; height: number } | null>(null)
+function onViewport() {
+  const vv = window.visualViewport
+  if (vv) visible.value = { top: vv.offsetTop, height: vv.height }
+}
+function followViewport(on: boolean) {
+  const vv = window.visualViewport
+  if (!vv) return
+  const method = on ? 'addEventListener' : 'removeEventListener'
+  vv[method]('resize', onViewport)
+  vv[method]('scroll', onViewport)
+  if (on) onViewport()
+  else visible.value = null
+}
+watch(() => props.open && narrow.value, followViewport, { immediate: true })
+const panelStyle = computed(
+  () => visible.value && { top: `${visible.value.top}px`, bottom: 'auto', height: `${visible.value.height}px` },
+)
+
 // On phones the panel covers the page and locks its scroll, so close it first, then jump.
 function onSourceClick(e: MouseEvent, href: string) {
   if (!narrow.value) return
@@ -124,6 +146,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
   narrowQuery.removeEventListener('change', onNarrowChange)
+  followViewport(false)
   document.body.style.overflow = ''
 })
 
@@ -153,7 +176,7 @@ watch(
 </script>
 
 <template>
-  <section class="ask-panel" role="dialog" aria-labelledby="ask-title" aria-describedby="ask-subtitle">
+  <section class="ask-panel" :style="panelStyle" role="dialog" aria-labelledby="ask-title" aria-describedby="ask-subtitle">
     <header class="ask-panel__head">
       <span class="ask-panel__mark" aria-hidden="true"><AppIcon name="chat" :size="18" /></span>
       <div class="ask-panel__titles">
