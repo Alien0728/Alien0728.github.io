@@ -155,7 +155,7 @@ describe('knowledge', () => {
     for (const doc of [...en, ...zh]) {
       expect(doc.title).not.toBe('')
       expect(doc.text.length).toBeGreaterThan(40)
-      expect(doc.href).toMatch(/^#(about|skills|contact|exp-[a-z-]+|project-[a-z-]+)$/)
+      expect(doc.href).toMatch(/^#(about|skills|faq|contact|exp-[a-z-]+|project-[a-z-]+)$/)
     }
     // Sources link straight to a job or project card, by an id both languages share.
     expect(zh.map((d) => d.href)).toEqual(en.map((d) => d.href))
@@ -165,7 +165,12 @@ describe('knowledge', () => {
     expect(en.at(-1)!.text).toContain('gkhianmeng@gmail.com')
     expect(en.some((d) => d.title === 'Experience · Perfso Technology')).toBe(true)
     expect(zh.some((d) => d.title === '经历 · Perfso Technology')).toBe(true)
-    expect(en.find((d) => d.title === 'FAQ')!.text).toContain('permanent, full-time roles only')
+    // The FAQ is shown on the site in the first person, like the rest of it, and rewritten here.
+    const faq = en.find((d) => d.title === 'FAQ')!
+    expect(faq.href).toBe('#faq')
+    expect(faq.text).toContain('Khian Meng is looking for permanent, full-time roles only')
+    expect(faq.text).toContain("Khian Meng doesn't hold an Employment Pass yet")
+    expect(zh.find((d) => d.title === '常见问题')!.text).toContain('健明目前还没有 Employment Pass')
     expect(zh.find((d) => d.title === '常见问题')!.text).toContain('随时到岗')
   })
 })

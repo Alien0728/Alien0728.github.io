@@ -20,7 +20,7 @@ export function docsLang(req: AskRequest): AskLang {
 }
 
 const REMINDER: Record<AskLang, string> = {
-  en: `(Call Khian Meng "${NAME.en}", never he, his, him, she, her, they or their. Fixed reply for off-topic messages: ${OFF_TOPIC.en})`,
+  en: `(Call Khian Meng "${NAME.en}", never he, his, him, she, her, they, them or their. Fixed reply for off-topic messages: ${OFF_TOPIC.en})`,
   zh: `（请用中文回答。称呼“${NAME.zh}”，不要用“他”“她”。与${NAME.zh}无关的问题的固定回复：${OFF_TOPIC.zh}）`,
 }
 
