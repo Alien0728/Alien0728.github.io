@@ -3,7 +3,7 @@ import type { DocumentBlockParam, MessageParam } from '@anthropic-ai/sdk/resourc
 import type { AskEvent, AskLang, AskRequest, AskStopReason } from '../../src/ask/protocol'
 import { toFailure } from './errors'
 import { knowledge, NAME } from './knowledge'
-import { systemPrompt } from './prompt'
+import { OFF_TOPIC, systemPrompt } from './prompt'
 import { SourceSplitter } from './sources'
 
 export const MODEL = 'claude-haiku-5-5'
@@ -20,8 +20,8 @@ export function docsLang(req: AskRequest): AskLang {
 }
 
 const REMINDER: Record<AskLang, string> = {
-  en: `(Call Khian Meng "${NAME.en}", never he, his, him, she, her, they or their.)`,
-  zh: `（请用中文回答。称呼“${NAME.zh}”，不要用“他”“她”。）`,
+  en: `(Call Khian Meng "${NAME.en}", never he, his, him, she, her, they or their. Fixed reply for off-topic messages: ${OFF_TOPIC.en})`,
+  zh: `（请用中文回答。称呼“${NAME.zh}”，不要用“他”“她”。与${NAME.zh}无关的问题的固定回复：${OFF_TOPIC.zh}）`,
 }
 
 const CONTEXT: Record<AskLang, string> = {

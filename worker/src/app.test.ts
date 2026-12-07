@@ -243,7 +243,7 @@ describe('buildParams', () => {
   it('reminds the model to answer the latest Chinese question in Chinese, by name', () => {
     const params = buildParams({ lang: 'en', messages: [{ role: 'user', content: '健明会 Vue 吗？' }] })
     const first = params.messages[0]!.content as { type: string; text?: string }[]
-    expect(first.at(-1)!.text).toBe('健明会 Vue 吗？\n\n（请用中文回答。称呼“健明”，不要用“他”“她”。）')
+    expect(first.at(-1)!.text).toMatch(/^健明会 Vue 吗？\n\n（请用中文回答。称呼“健明”，不要用“他”“她”。/)
   })
 
   it('keeps the cached prefix identical from one question to the next', () => {
@@ -257,8 +257,12 @@ describe('buildParams', () => {
 
 describe('systemPrompt', () => {
   it('gives off-topic messages a fixed reply that suggests the first suggestion chip', () => {
-    const prompt = systemPrompt('en')
-    expect(prompt).toContain('I can only answer questions about Khian Meng. You could ask: "What fintech products has Khian Meng built?"')
-    expect(prompt).toContain('我只回答关于健明的问题。你可以问：“健明做过哪些金融科技产品？”')
+    expect(systemPrompt('en')).toContain('fixed reply given in the note after')
+    const note = (q: string) => (buildParams({ lang: 'en', messages: [{ role: 'user', content: q }] }).messages[0]!.content as { text?: string }[]).at(-1)!.text
+    // Each question carries only its own language's reply.
+    expect(note('Tell me a joke')).toContain('I can only answer questions about Khian Meng. You could ask: "What fintech products has Khian Meng built?"')
+    expect(note('Tell me a joke')).not.toContain('我只回答')
+    expect(note('讲个笑话')).toContain('我只回答关于健明的问题。你可以问：“健明做过哪些金融科技产品？”')
+    expect(note('讲个笑话')).not.toContain('I can only')
   })
 })
