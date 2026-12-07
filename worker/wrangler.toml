@@ -1,0 +1,25 @@
+# Cloudflare Worker behind the "Ask about me" chat on https://alien0728.github.io
+# Deploy: npx wrangler login, npx wrangler secret put ANTHROPIC_API_KEY, npm run deploy
+name = "ask-me"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Pages allowed to call /api/ask (comma separated). The dev server origins are for local testing.
+ALLOWED_ORIGINS = "https://alien0728.github.io,http://localhost:5173,http://127.0.0.1:5173"
+
+# Per visitor (IP address): 8 questions a minute.
+[[ratelimits]]
+name = "IP_LIMITER"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# Everyone together: 60 questions a minute, so a flood can't run up the bill.
+[[ratelimits]]
+name = "GLOBAL_LIMITER"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
+
+[observability]
+enabled = true

@@ -12,6 +12,35 @@ A one-page introduction: who I am, where I've worked, selected projects, skills 
 - Active section highlighting in the nav, scroll-in animations (turned off for `prefers-reduced-motion`)
 - Accessible: skip link, visible focus styles, labelled buttons
 
+## Ask about me (AI assistant)
+
+A chat button in the corner answers visitors' questions about me with Claude (Haiku 5.5). It answers only from this site's own text: [`worker/src/knowledge.ts`](worker/src/knowledge.ts) turns [`src/content.ts`](src/content.ts) into documents, so editing the site updates the answers too. Answers stream in and link to the sections they cite.
+
+- **Front end:** [`src/components/AskMe.vue`](src/components/AskMe.vue) (the button) loads [`AskPanel.vue`](src/components/AskPanel.vue) on first use. The streaming client and state are in [`src/ask/`](src/ask/).
+- **Back end:** a Cloudflare Worker in [`worker/`](worker/) (Hono). The model, system prompt and limits are fixed on the server. It only answers this site's origin, and rate limits each visitor (8 questions a minute) and everyone together (60 a minute).
+- The assistant is hidden unless `VITE_ASK_API` is set at build time.
+
+### Run it locally
+
+```bash
+cd worker && npm install
+npm run dev:mock        # canned answers, no API key, nothing billed
+# or: cp .dev.vars.example .dev.vars, add ANTHROPIC_API_KEY, then npm run dev
+```
+
+Then `npm run dev` in the repository root (`.env.development` points the site at `http://localhost:8787`). In mock mode, put `/error 429`, `/error 503`, `/refuse` or `/drop` in a question to see the error states.
+
+### Deploy the Worker
+
+```bash
+cd worker
+npx wrangler login
+npx wrangler secret put ANTHROPIC_API_KEY
+npm run deploy           # prints https://ask-me.<your-subdomain>.workers.dev
+```
+
+Set the printed URL as the repository variable `ASK_API_URL` (Settings → Secrets and variables → Actions → Variables) and re-run the Pages deploy. Set a monthly spend limit in the Claude Console too. `npm test` and `npm run typecheck` in `worker/` check the Worker.
+
 ## Tech
 
 Vue 3 (`<script setup>`) · TypeScript · Vite · plain CSS with custom properties. No UI library.
