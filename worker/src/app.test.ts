@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createApp, type Env } from './app'
-import { buildParams, MODEL } from './claude'
-import { knowledge } from './knowledge'
+import { buildParams, docsLang, MODEL } from './claude'
+import { knowledge, thirdPersonZh } from './knowledge'
 
 const ORIGIN = 'https://alien0728.github.io'
 const app = createApp()
@@ -135,6 +135,28 @@ describe('knowledge', () => {
     expect(en.at(-1)!.text).toContain('gkhianmeng@gmail.com')
     expect(en.some((d) => d.title === 'Experience · Perfso Technology')).toBe(true)
     expect(zh.some((d) => d.title === '经历 · Perfso Technology')).toBe(true)
+  })
+})
+
+describe('thirdPersonZh', () => {
+  it('rewrites 我 as Khian Meng without stray spaces, but keeps 自我', () => {
+    expect(thirdPersonZh('前后端基本都由我完成：Vue 支付页面')).toBe('前后端基本都由 Khian Meng 完成：Vue 支付页面')
+    expect(thirdPersonZh('我是来自马来西亚新山的前端开发工程师。')).toBe('Khian Meng 是来自马来西亚新山的前端开发工程师。')
+    expect(thirdPersonZh('Redis。我也担任过项目经理')).toBe('Redis。Khian Meng 也担任过项目经理')
+    expect(thirdPersonZh('能自我恢复的 WebSocket 层')).toBe('能自我恢复的 WebSocket 层')
+  })
+
+  it('leaves no first person in the Chinese documents', () => {
+    for (const doc of knowledge('zh')) expect(doc.text.replace(/自我/g, '')).not.toContain('我')
+  })
+})
+
+describe('docsLang', () => {
+  const req = (lang: 'en' | 'zh', content: string) => ({ lang, messages: [{ role: 'user' as const, content }] })
+  it('answers from the documents in the language of the question', () => {
+    expect(docsLang(req('en', 'Khian Meng 会 React 吗？'))).toBe('zh')
+    expect(docsLang(req('zh', 'Does Khian Meng know React?'))).toBe('en')
+    expect(docsLang(req('zh', '???'))).toBe('zh')
   })
 })
 
