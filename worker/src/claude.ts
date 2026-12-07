@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import type { DocumentBlockParam, MessageParam } from '@anthropic-ai/sdk/resources/messages/messages'
 import type { AskEvent, AskLang, AskRequest, AskStopReason } from '../../src/ask/protocol'
 import { toFailure } from './errors'
-import { knowledge } from './knowledge'
+import { knowledge, NAME } from './knowledge'
 import { systemPrompt } from './prompt'
 
 export const MODEL = 'claude-haiku-5-5'
@@ -19,8 +19,8 @@ export function docsLang(req: AskRequest): AskLang {
 }
 
 const CONTEXT: Record<AskLang, string> = {
-  en: 'A section of Khian Meng\'s website, written by Khian Meng in the first person: "I" and "my" mean Khian Meng.',
-  zh: 'Khian Meng 个人网站的一个板块。',
+  en: "A section of Khian Meng's website.",
+  zh: `${NAME.zh}（Khian Meng）个人网站的一个板块。`,
 }
 
 /**
