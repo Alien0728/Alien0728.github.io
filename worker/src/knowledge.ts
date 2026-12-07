@@ -18,8 +18,8 @@ const bullets = (items: string[]) => items.map((i) => `- ${i}`).join('\n')
 /** What the assistant calls Khian Meng in each language. */
 export const NAME: Record<AskLang, string> = { en: 'Khian Meng', zh: '健明' }
 
-// The site speaks in the first person ("I", "我"). Answers quote the documents (citations), so the
-// documents are rewritten in the third person here, or the quotes come out as "I built…".
+// The site speaks in the first person ("I", "我"). The model copies wording from the documents, so
+// they are rewritten in the third person here, or answers come out as "I built…".
 
 /** "我是…" becomes "健明是…". "自我恢复" (self-healing) is not a pronoun. */
 export function thirdPersonZh(text: string): string {
@@ -149,7 +149,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
 
 const cache: Partial<Record<AskLang, KnowledgeDoc[]>> = {}
 
-/** The documents for one site language, in a fixed order (their index is what citations point to). */
+/** The documents for one site language, in a fixed order (the model cites them by number, starting at 1). */
 export function knowledge(lang: AskLang): KnowledgeDoc[] {
   return (cache[lang] ??= build(lang))
 }

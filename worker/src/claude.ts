@@ -4,18 +4,24 @@ import type { AskEvent, AskLang, AskRequest, AskStopReason } from '../../src/ask
 import { toFailure } from './errors'
 import { knowledge, NAME } from './knowledge'
 import { systemPrompt } from './prompt'
+import { SourceSplitter } from './sources'
 
 export const MODEL = 'claude-haiku-5-5'
 
 /**
  * Which language's documents to answer from: the language of the latest question, so the model
- * never has to translate quoted text. Falls back to the page language.
+ * doesn't mix in wording from the other language. Falls back to the page language.
  */
 export function docsLang(req: AskRequest): AskLang {
   const question = req.messages[req.messages.length - 1]!.content
   if (/[\u3400-\u9fff]/.test(question)) return 'zh'
   if (/[a-z]{2,}/i.test(question)) return 'en'
   return req.lang
+}
+
+const REMINDER: Record<AskLang, string> = {
+  en: `(Call Khian Meng "${NAME.en}", never he, his, him, she, her, they or their.)`,
+  zh: `（请用中文回答。称呼“${NAME.zh}”，不要用“他”“她”。）`,
 }
 
 const CONTEXT: Record<AskLang, string> = {
@@ -28,6 +34,9 @@ const CONTEXT: Record<AskLang, string> = {
  * cache breakpoint after the last one, so the system prompt and documents are cached together and
  * every later question in any conversation (with the same page and question language) reads them
  * from the cache.
+ *
+ * Citations stay off: with them on, the model tends to write a short answer and then repeat it as the
+ * quoted line. Instead the titles are numbered and the model lists the numbers it used (see prompt.ts).
  */
 export function buildParams(req: AskRequest) {
   const lang = docsLang(req)
@@ -35,14 +44,19 @@ export function buildParams(req: AskRequest) {
   const documents: DocumentBlockParam[] = docs.map((d, i) => ({
     type: 'document',
     source: { type: 'text', media_type: 'text/plain', data: d.text },
-    title: d.title,
+    title: `${i + 1}. ${d.title}`,
     context: CONTEXT[lang],
-    citations: { enabled: true },
     ...(i === docs.length - 1 && { cache_control: { type: 'ephemeral' as const } }),
   }))
 
+  // Without citations the model sometimes answers a Chinese question in English or slips into "he"
+  // or "他", so the latest question carries a reminder (the visitor never sees it).
+  const last = req.messages.length - 1
+  const text = (content: string, i: number) => (i === last ? `${content}\n\n${REMINDER[lang]}` : content)
   const messages: MessageParam[] = req.messages.map((m, i) =>
-    i === 0 ? { role: 'user', content: [...documents, { type: 'text', text: m.content }] } : { role: m.role, content: m.content },
+    i === 0
+      ? { role: 'user', content: [...documents, { type: 'text', text: text(m.content, i) }] }
+      : { role: m.role, content: text(m.content, i) },
   )
 
   return {
@@ -70,24 +84,22 @@ function clientFor(apiKey: string): Anthropic {
 export async function* streamClaude(req: AskRequest, apiKey: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
   const client = clientFor(apiKey)
   const docs = knowledge(docsLang(req))
-  const cited = new Set<number>()
+  const splitter = new SourceSplitter()
 
   try {
     const stream = client.messages.stream(buildParams(req), { signal })
 
     for await (const event of stream) {
-      if (event.type !== 'content_block_delta') continue
-      const delta = event.delta
-      if (delta.type === 'text_delta') {
-        yield { type: 'text', data: { text: delta.text } }
-      } else if (delta.type === 'citations_delta' && delta.citation.type === 'char_location') {
-        const doc = delta.citation.document_index
-        const source = docs[doc]
-        if (source && !cited.has(doc)) {
-          cited.add(doc)
-          yield { type: 'source', data: { doc, title: source.title, href: source.href } }
-        }
-      }
+      if (event.type !== 'content_block_delta' || event.delta.type !== 'text_delta') continue
+      const text = splitter.push(event.delta.text)
+      if (text) yield { type: 'text', data: { text } }
+    }
+
+    const { text, numbers } = splitter.finish()
+    if (text) yield { type: 'text', data: { text } }
+    for (const n of numbers) {
+      const source = docs[n - 1]
+      if (source) yield { type: 'source', data: { doc: n - 1, title: source.title, href: source.href } }
     }
 
     const final = await stream.finalMessage()

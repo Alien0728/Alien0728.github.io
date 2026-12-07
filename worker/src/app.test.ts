@@ -231,8 +231,18 @@ describe('buildParams', () => {
     expect(docs.length).toBe(knowledge('en').length)
     expect(docs.filter((b) => b.cache_control).length).toBe(1)
     expect(docs.at(-1)!.cache_control).toEqual({ type: 'ephemeral' })
+    // Numbered, because the model lists the numbers it used (citations are off).
+    expect((docs[0] as unknown as { title: string }).title).toBe(`1. ${knowledge('en')[0]!.title}`)
     expect(first.at(-1)).toEqual({ type: 'text', text: 'first' })
-    expect(params.messages.slice(1).map((m) => m.content)).toEqual(['answer', 'second'])
+    const [answer, second] = params.messages.slice(1).map((m) => m.content as string)
+    expect(answer).toBe('answer')
+    expect(second).toMatch(/^second\n\n\(Call Khian Meng "Khian Meng", never he/)
+  })
+
+  it('reminds the model to answer the latest Chinese question in Chinese, by name', () => {
+    const params = buildParams({ lang: 'en', messages: [{ role: 'user', content: '健明会 Vue 吗？' }] })
+    const first = params.messages[0]!.content as { type: string; text?: string }[]
+    expect(first.at(-1)!.text).toBe('健明会 Vue 吗？\n\n（请用中文回答。称呼“健明”，不要用“他”“她”。）')
   })
 
   it('keeps the cached prefix identical from one question to the next', () => {
