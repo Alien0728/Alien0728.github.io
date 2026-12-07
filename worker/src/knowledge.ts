@@ -46,6 +46,8 @@ const PRESENT: Record<string, string> = {
   review: 'reviews',
   prove: 'proves',
   write: 'writes',
+  have: 'has',
+  run: 'runs',
   check: 'checks',
 }
 
