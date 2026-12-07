@@ -112,7 +112,7 @@ async function copyEmail() {
         <p class="eyebrow" v-reveal>{{ t.experience.eyebrow }}</p>
         <h2 class="section__title" v-reveal>{{ t.experience.title }}</h2>
         <ol class="timeline">
-          <li v-for="job in t.experience.jobs" :key="job.company" class="timeline__item" v-reveal>
+          <li v-for="job in t.experience.jobs" :id="job.id" :key="job.id" class="timeline__item" v-reveal>
             <div class="timeline__when">{{ job.period }}</div>
             <article class="card job">
               <header class="job__head">
@@ -142,7 +142,8 @@ async function copyEmail() {
         <div class="projects">
           <article
             v-for="(p, i) in t.projects.items"
-            :key="p.title"
+            :id="p.id"
+            :key="p.id"
             class="card project"
             :class="{ 'project--featured': p.featured }"
             v-reveal="(i % 2) * 80"

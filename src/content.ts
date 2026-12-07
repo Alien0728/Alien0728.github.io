@@ -13,6 +13,8 @@ export interface Stat {
 }
 
 export interface Job {
+  /** The card's anchor on the page; the same in every language. The assistant links its sources here. */
+  id: string
   role: string
   company: string
   place: string
@@ -22,6 +24,8 @@ export interface Job {
 }
 
 export interface Project {
+  /** The card's anchor on the page; the same in every language. The assistant links its sources here. */
+  id: string
   title: string
   kind: string
   summary: string
@@ -157,6 +161,7 @@ const en: Content = {
     title: 'Where I have worked',
     jobs: [
       {
+        id: 'exp-eos-inno',
         role: 'Frontend Developer (Full Stack)',
         company: 'EOS INNO Technology Enterprise',
         place: 'Johor, Malaysia',
@@ -170,6 +175,7 @@ const en: Content = {
         tags: ['Vue 3', 'TypeScript', 'WebSocket', 'PWA', 'ThinkPHP 8'],
       },
       {
+        id: 'exp-perfso',
         role: 'Frontend Developer (Full Stack)',
         company: 'Perfso Technology',
         place: 'Johor, Malaysia',
@@ -184,6 +190,7 @@ const en: Content = {
         tags: ['Vue', 'Laravel', 'Payments', 'Project management', 'Uni-app'],
       },
       {
+        id: 'exp-weshare',
         role: 'Programmer',
         company: 'WeShare Internet Technology',
         place: 'Johor Bahru, Malaysia',
@@ -201,6 +208,7 @@ const en: Content = {
     intro: 'Company products are private, so they are described rather than linked. The AI chat demos are open source, with live demos you can try.',
     items: [
       {
+        id: 'project-trading-pwa',
         title: 'Real-time crypto trading PWA',
         kind: 'Company product · Lead frontend',
         summary:
@@ -214,6 +222,7 @@ const en: Content = {
         featured: true,
       },
       {
+        id: 'project-payment-gateway',
         title: 'Payment gateway',
         kind: 'Company product · Full stack & PM',
         summary:
@@ -227,6 +236,7 @@ const en: Content = {
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
       },
       {
+        id: 'project-mlm',
         title: 'MLM membership & reward platforms',
         kind: 'Company product · PM & full stack',
         summary:
@@ -240,6 +250,7 @@ const en: Content = {
         tags: ['Vue 2', 'Element UI', 'Laravel', 'MySQL', 'i18n'],
       },
       {
+        id: 'project-thinkphp-migration',
         title: 'ThinkPHP 3.2 → 8.1 migration',
         kind: 'Company project · AI-assisted',
         summary:
@@ -248,6 +259,7 @@ const en: Content = {
         tags: ['PHP 8.4', 'ThinkPHP 8', 'Testing'],
       },
       {
+        id: 'project-ai-chat-vue',
         title: 'AI chat demo · Vue',
         kind: 'Open source',
         summary:
@@ -260,6 +272,7 @@ const en: Content = {
         ],
       },
       {
+        id: 'project-ai-chat-react',
         title: 'AI chat demo · React',
         kind: 'Open source',
         summary: 'The same streaming chat rebuilt in React 19 + TypeScript, to compare the two frameworks side by side.',
@@ -271,6 +284,7 @@ const en: Content = {
         ],
       },
       {
+        id: 'project-faceshort',
         title: 'FaceShort',
         kind: 'Mobile app · Team of 3',
         summary: 'A short-video app built with Uni-app and Vue web views, published on the App Store.',
@@ -380,6 +394,7 @@ const zh: Content = {
     title: '我待过的公司',
     jobs: [
       {
+        id: 'exp-eos-inno',
         role: '前端开发工程师（全栈）',
         company: 'EOS INNO Technology Enterprise',
         place: '马来西亚柔佛',
@@ -393,6 +408,7 @@ const zh: Content = {
         tags: ['Vue 3', 'TypeScript', 'WebSocket', 'PWA', 'ThinkPHP 8'],
       },
       {
+        id: 'exp-perfso',
         role: '前端开发工程师（全栈）',
         company: 'Perfso Technology',
         place: '马来西亚柔佛',
@@ -407,6 +423,7 @@ const zh: Content = {
         tags: ['Vue', 'Laravel', '支付', '项目管理', 'Uni-app'],
       },
       {
+        id: 'exp-weshare',
         role: '程序员',
         company: 'WeShare Internet Technology',
         place: '马来西亚新山',
@@ -422,6 +439,7 @@ const zh: Content = {
     intro: '公司产品不公开，所以只做介绍、没有链接。AI 聊天 demo 是开源的，可以直接在线试用。',
     items: [
       {
+        id: 'project-trading-pwa',
         title: '实时加密货币交易 PWA',
         kind: '公司产品 · 前端负责人',
         summary: '移动端优先的交易 App：现货、合约和时间周期交易、模拟盘、带指标和画线工具的 K 线图、理财产品、KYC、充值提现。',
@@ -430,6 +448,7 @@ const zh: Content = {
         featured: true,
       },
       {
+        id: 'project-payment-gateway',
         title: '支付网关',
         kind: '公司产品 · 全栈 & 项目经理',
         summary: '面向越南市场的银行转账（上传付款凭证）和 QR 码支付。前后端基本都由我完成：Vue 支付页面，以及 Laravel 后端（MVC 和管理后台界面）。',
@@ -437,6 +456,7 @@ const zh: Content = {
         tags: ['Vue', 'Laravel', 'MySQL', 'Redis'],
       },
       {
+        id: 'project-mlm',
         title: 'MLM 会员与奖励平台',
         kind: '公司产品 · 项目经理 & 全栈',
         summary: '会员平台：推荐关系（上下线）树、由定时任务计算的团队和俱乐部奖励、钱包充值提现，以及带角色权限的管理后台。',
@@ -444,6 +464,7 @@ const zh: Content = {
         tags: ['Vue 2', 'Element UI', 'Laravel', 'MySQL', 'i18n'],
       },
       {
+        id: 'project-thinkphp-migration',
         title: 'ThinkPHP 3.2 → 8.1 迁移',
         kind: '公司项目 · AI 辅助',
         summary: '把老旧的交易后端升级到现代 PHP，对外 API 和 WebSocket 消息一条都没改。',
@@ -451,6 +472,7 @@ const zh: Content = {
         tags: ['PHP 8.4', 'ThinkPHP 8', '测试'],
       },
       {
+        id: 'project-ai-chat-vue',
         title: 'AI 聊天 demo · Vue',
         kind: '开源',
         summary: '流式 AI 聊天前端：基于 fetch 的 SSE、Markdown / 代码 / KaTeX 渲染、停止和重试、限流，以及可注入故障的 mock 服务。',
@@ -462,6 +484,7 @@ const zh: Content = {
         ],
       },
       {
+        id: 'project-ai-chat-react',
         title: 'AI 聊天 demo · React',
         kind: '开源',
         summary: '用 React 19 + TypeScript 重写同一个流式聊天，方便对比两个框架。',
@@ -473,6 +496,7 @@ const zh: Content = {
         ],
       },
       {
+        id: 'project-faceshort',
         title: 'FaceShort',
         kind: '移动 App · 3 人团队',
         summary: '用 Uni-app 和 Vue 内嵌页面开发的短视频 App，已上架 App Store。',

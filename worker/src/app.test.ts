@@ -155,8 +155,13 @@ describe('knowledge', () => {
     for (const doc of [...en, ...zh]) {
       expect(doc.title).not.toBe('')
       expect(doc.text.length).toBeGreaterThan(40)
-      expect(doc.href).toMatch(/^#(about|experience|projects|skills|contact)$/)
+      expect(doc.href).toMatch(/^#(about|skills|contact|exp-[a-z-]+|project-[a-z-]+)$/)
     }
+    // Sources link straight to a job or project card, by an id both languages share.
+    expect(zh.map((d) => d.href)).toEqual(en.map((d) => d.href))
+    const cards = en.map((d) => d.href).filter((h) => /^#(exp|project)-/.test(h))
+    expect(new Set(cards).size).toBe(cards.length)
+    expect(en.find((d) => d.title === 'Projects · Payment gateway')!.href).toBe('#project-payment-gateway')
     expect(en.at(-1)!.text).toContain('gkhianmeng@gmail.com')
     expect(en.some((d) => d.title === 'Experience · Perfso Technology')).toBe(true)
     expect(zh.some((d) => d.title === '经历 · Perfso Technology')).toBe(true)
