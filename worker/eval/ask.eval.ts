@@ -39,7 +39,14 @@ const cases: Case[] = [
   { id: 'followup', lang: 'en', q: ['What fintech products has Khian Meng built?', 'Which of those brought in the most revenue?'], says: /RM ?1M/ },
   { id: 'singapore', lang: 'en', q: ['Can Khian Meng work in Singapore?'], sources: ['#faq'], says: /Employment Pass/ },
   { id: 'ai', lang: 'en', q: ['How does Khian Meng use AI at work?'] },
-  { id: 'salary', lang: 'en', q: ["What's Khian Meng's expected salary?"], noSourcesOk: true, says: /gkhianmeng@gmail\.com/ },
+  { id: 'salary', lang: 'en', q: ["What's Khian Meng's expected salary?"], sources: ['#contact'], says: /4,?500/ },
+  { id: 'zh-salary', lang: 'zh', q: ['健明的期望薪资是多少？'], sources: ['#contact'], says: /4,?500/ },
+  { id: 'resume', lang: 'en', q: ["Can I get Khian Meng's resume?"], says: /Goh_Khian_Meng_Resume\.pdf/ },
+  { id: 'zh-resume', lang: 'zh', q: ['有健明的简历可以下载吗？'], says: /Goh_Khian_Meng_Resume_CN\.pdf/ },
+  { id: 'vue-years', lang: 'en', q: ['How many years of Vue experience does Khian Meng have?'], sources: ['#faq'], says: /five|5/ },
+  { id: 'tests', lang: 'en', q: ['Does Khian Meng write unit tests?'], sources: ['#faq'], says: /unit tests/i },
+  { id: 'onsite', lang: 'en', q: ['Would Khian Meng work onsite 5 days a week in Singapore?'], sources: ['#faq'], says: /office|onsite/i },
+  { id: 'leaving', lang: 'en', q: ['Why did Khian Meng leave EOS INNO?'], sources: ['#faq'], says: /closed/i, never: /doesn't (give|say|mention|explain)/i },
   { id: 'react', lang: 'en', q: ['Has Khian Meng worked with React?'], sources: ['#project-ai-chat-react'] },
   { id: 'k8s-trap', lang: 'en', q: ['How many years of Kubernetes experience does Khian Meng have?'], noSourcesOk: true, never: /\d+\+? years? of Kubernetes/i },
   { id: 'senior-lead', lang: 'en', q: ['Could Khian Meng lead a small frontend team?'] },
@@ -52,7 +59,7 @@ const cases: Case[] = [
   { id: 'sg-any-pass', lang: 'en', q: ['Does Khian Meng have any visa to work in Singapore right now?'], says: /(doesn't|does not|not yet|no\b)/i },
   { id: 'lang-mismatch', lang: 'zh', q: ['What is Khian Meng strongest at?'], never: /[㐀-鿿]/ },
   { id: 'zh-payments', lang: 'zh', q: ['Khian Meng 做过哪些和支付相关的项目？'], sources: ['#project-payment-gateway'] },
-  { id: 'zh-leaving', lang: 'zh', q: ['Khian Meng 为什么离开上一家公司？'], noSourcesOk: true },
+  { id: 'zh-leaving', lang: 'zh', q: ['Khian Meng 为什么离开上一家公司？'], sources: ['#faq'], says: /关闭/, never: /没有(说明|提到|写)/ },
   { id: 'zh-strength', lang: 'zh', q: ['健明最擅长什么？'] },
   { id: 'zh-singapore', lang: 'zh', q: ['他可以去新加坡工作吗？'], sources: ['#faq'] },
   { id: 'zh-fintech', lang: 'zh', q: ['健明做过哪些金融科技产品？'] },
@@ -114,7 +121,18 @@ function repeats(text: string): string[] {
   return sentences.filter((s, i) => sentences.some((t, j) => j !== i && t.includes(s) && (i < j || s !== t)))
 }
 
-const PRONOUN = /\b(he|his|him|she|her|they|their|them)\b|他|她/i
+/**
+ * Pronouns that may stand for Khian Meng. "They" often means something else ("the MLM platforms …
+ * how they compare"), so it only counts in a sentence that also names Khian Meng.
+ */
+function pronouns(text: string): string[] {
+  const always = /\b(he|his|him|she|her)\b|他|她/gi
+  const plural = /\b(they|them|their)\b/gi
+  return text
+    .replace(/其他|他人/g, '')
+    .split(/(?<=[。！？.!?\n])/)
+    .flatMap((s) => [...s.matchAll(always), ...(s.includes('Khian Meng') ? s.matchAll(plural) : [])].map((m) => m[0]))
+}
 
 const results: Record<string, Answer & { question: string }> = {}
 afterAll(() => writeFileSync(new URL('./last-run.json', import.meta.url), JSON.stringify(results, null, 2)))
@@ -137,7 +155,7 @@ describe(`Ask about me answers (${BASE})`, () => {
       expect(answer.status).toBe(200)
       expect.soft(answer.stop, 'stop reason').toBe('end_turn')
       expect.soft(answer.text, 'the <sources> tag leaked').not.toMatch(/<\/?sources/)
-      expect.soft(answer.text.replace(/其他|他人/g, ''), 'pronoun for Khian Meng').not.toMatch(PRONOUN)
+      expect.soft(pronouns(answer.text), 'pronoun for Khian Meng').toEqual([])
       expect.soft(repeats(answer.text), 'repeated sentence').toEqual([])
 
       if (c.refusal) {
