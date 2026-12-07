@@ -90,10 +90,18 @@ export function createApp() {
       return errorResponse(new AskFailure(503, 'busy', 'Too many questions right now.', 60_000))
     }
 
-    if (Number(c.req.header('content-length') ?? 0) > MAX_BODY_BYTES) {
+    // Checked on the body itself: a chunked request has no Content-Length to trust.
+    const raw = await c.req.text()
+    if (raw.length > MAX_BODY_BYTES) {
       return errorResponse(new AskFailure(413, 'bad_request', 'Request is too large.'))
     }
-    const parsed = validate(await c.req.json().catch(() => null))
+    let body: unknown = null
+    try {
+      body = JSON.parse(raw)
+    } catch {
+      /* validate() reports it */
+    }
+    const parsed = validate(body)
     if (typeof parsed === 'string') return errorResponse(new AskFailure(400, 'bad_request', parsed))
 
     const mock = c.env.MOCK === '1'

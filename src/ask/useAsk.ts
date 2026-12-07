@@ -40,17 +40,18 @@ const open = ref(false)
 let controller: AbortController | undefined
 let nextId = Math.max(0, ...turns.value.map((t) => t.id)) + 1
 
+// Save when a turn is added, removed or settles. Watching the statuses (not the whole tree)
+// keeps this off the hot path: answers change on every streamed chunk.
 watch(
-  turns,
-  (value) => {
-    if (value.some((t) => t.status === 'streaming')) return // save once the answer settles
+  () => turns.value.map((t) => t.status).join(),
+  () => {
+    if (turns.value.some((t) => t.status === 'streaming')) return
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(turns.value))
     } catch {
       /* storage blocked or full: the conversation just won't survive a reload */
     }
   },
-  { deep: true },
 )
 
 /** Earlier questions and answers to send as context. Turns with no answer are left out. */
@@ -67,18 +68,20 @@ function history(before: number): AskMessage[] {
 export function useAsk() {
   const { locale } = useLocale()
   const busy = computed(() => turns.value[turns.value.length - 1]?.status === 'streaming')
-  const asked = computed(() => turns.value.filter((t) => t.answer.trim() || t.status === 'streaming').length)
+  // Questions that got (or are getting) an answer; failed attempts with no answer don't count.
+  const asked = computed(() => turns.value.filter((t) => t.answer.length > 0 || t.status === 'streaming').length)
   const atLimit = computed(() => asked.value >= ASK_LIMITS.maxTurns)
 
   async function run(index: number) {
     const turn = turns.value[index]!
-    controller = new AbortController()
+    const mine = new AbortController()
+    controller = mine
     try {
       await streamAsk(
         { lang: locale.value, messages: [...history(index), { role: 'user', content: turn.question }] },
         {
           url: `${ASK_API}/api/ask`,
-          signal: controller.signal,
+          signal: mine.signal,
           onEvent: (e) => {
             if (e.type === 'text') turn.answer += e.data.text
             else if (e.type === 'source') {
@@ -98,7 +101,8 @@ export function useAsk() {
         turn.error = code
       }
     } finally {
-      controller = undefined
+      // A newer question may have started after Reset; leave its controller alone.
+      if (controller === mine) controller = undefined
     }
   }
 
