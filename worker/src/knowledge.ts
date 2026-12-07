@@ -20,9 +20,15 @@ export const NAME: Record<AskLang, string> = { en: 'Khian Meng', zh: '健明' }
 // The site speaks in the first person ("I", "我"). Answers quote the documents (citations), so the
 // documents are rewritten in the third person here, or the quotes come out as "I built…".
 
-/** "由我完成" becomes "由健明完成". "自我恢复" (self-healing) is not a pronoun. */
+/** "我是…" becomes "健明是…". "自我恢复" (self-healing) is not a pronoun. */
 export function thirdPersonZh(text: string): string {
-  return text.replace(/(?<!自)我/g, NAME.zh)
+  return (
+    text
+      // "前后端基本都由我完成" has no subject, so a plain swap makes the model add one and write
+      // "健明前后端基本都由健明完成". Put the name first instead.
+      .replace(/前后端基本都由我(?:一人)?完成/g, `${NAME.zh}基本独立完成了前后端`)
+      .replace(/(?<!自)我/g, NAME.zh)
+  )
 }
 
 // Present-tense verbs that follow "I" on the site, including ones joined by "," or "and"
