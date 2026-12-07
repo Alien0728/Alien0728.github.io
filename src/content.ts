@@ -160,7 +160,7 @@ const en: Content = {
         role: 'Frontend Developer (Full Stack)',
         company: 'EOS INNO Technology Enterprise',
         place: 'Johor, Malaysia',
-        period: 'Mar 2025 – Present',
+        period: 'Mar 2025 – Dec 2026',
         points: [
           'Led the AI-driven development of a mobile-first, real-time crypto trading PWA in Vue 3, TypeScript, Vite and Pinia: 160+ views, 10 languages, light and dark themes. It passed internal product testing.',
           'Built the real-time data layer: WebSocket auto-reconnect with exponential backoff and resubscription, a Web Worker clock so heartbeats survive background tabs, and 100 ms batched market updates to cut re-renders.',
@@ -383,7 +383,7 @@ const zh: Content = {
         role: '前端开发工程师（全栈）',
         company: 'EOS INNO Technology Enterprise',
         place: '马来西亚柔佛',
-        period: '2025 年 3 月 – 至今',
+        period: '2025 年 3 月 – 2026 年 12 月',
         points: [
           '主导用 AI 开发移动端优先的实时加密货币交易 PWA（Vue 3、TypeScript、Vite、Pinia）：160+ 个页面、10 种语言、深色 / 浅色主题，已通过产品内部测试。',
           '搭建实时数据层：WebSocket 按指数退避自动重连并恢复订阅；用 Web Worker 计时，让后台标签页的心跳不被限速；行情每 100 毫秒批量处理，减少重复渲染。',

@@ -2,6 +2,7 @@
 // The site and the assistant share one source, so editing the site updates the answers too.
 import { content, links } from '../../src/content'
 import type { AskLang } from '../../src/ask/protocol'
+import { FAQ } from './faq'
 
 export interface KnowledgeDoc {
   /** Shown to visitors as the source of an answer, e.g. "Experience · Perfso Technology". */
@@ -139,9 +140,11 @@ function build(lang: AskLang): KnowledgeDoc[] {
     ),
   }
 
-  const docs = [profile, ...jobs, ...projects, skills, contact]
   const rewrite = zh ? thirdPersonZh : thirdPersonEn
-  return docs.map((d) => ({ ...d, text: rewrite(d.text) }))
+  const site = [profile, ...jobs, ...projects, skills].map((d) => ({ ...d, text: rewrite(d.text) }))
+  // Already in the third person, so it skips the rewrite.
+  const faq: KnowledgeDoc = { title: FAQ[lang].title, href: '#contact', text: bullets(FAQ[lang].items) }
+  return [...site, faq, { ...contact, text: rewrite(contact.text) }]
 }
 
 const cache: Partial<Record<AskLang, KnowledgeDoc[]>> = {}
