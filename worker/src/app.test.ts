@@ -164,7 +164,9 @@ describe('knowledge', () => {
 
 describe('thirdPersonZh', () => {
   it('rewrites 我 as 健明, but keeps 自我', () => {
-    expect(thirdPersonZh('前后端基本都由我完成：Vue 支付页面')).toBe('前后端基本都由健明完成：Vue 支付页面')
+    expect(thirdPersonZh('前后端基本都由我完成：Vue 支付页面')).toBe('健明基本独立完成了前后端：Vue 支付页面')
+    expect(thirdPersonZh('支付网关，前后端基本都由我一人完成：')).toBe('支付网关，健明基本独立完成了前后端：')
+    expect(thirdPersonZh('由我规划架构')).toBe('由健明规划架构')
     expect(thirdPersonZh('我是来自马来西亚新山的前端开发工程师。')).toBe('健明是来自马来西亚新山的前端开发工程师。')
     expect(thirdPersonZh('Redis。我也担任过项目经理')).toBe('Redis。健明也担任过项目经理')
     expect(thirdPersonZh('能自我恢复的 WebSocket 层')).toBe('能自我恢复的 WebSocket 层')
