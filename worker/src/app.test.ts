@@ -170,7 +170,7 @@ describe('knowledge', () => {
     expect(faq.href).toBe('#faq')
     expect(faq.text).toContain('Khian Meng is looking for permanent, full-time roles only')
     expect(faq.text).toContain("Khian Meng doesn't hold an Employment Pass yet")
-    expect(faq.text).toContain('Khian Meng writes unit tests and checks AI-written code')
+    expect(faq.text).toContain('Khian Meng has AI write the unit tests. Then Khian Meng runs through the whole flow personally')
     // Only the assistant gives the salary; the site links the résumé without the phone number.
     const contact = en.find((d) => d.href === '#contact')!
     expect(contact.text).toContain('SGD 4,500 a month or more')
