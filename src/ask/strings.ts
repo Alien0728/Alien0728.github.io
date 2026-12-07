@@ -1,4 +1,6 @@
 import type { Locale } from '../content'
+// The assistant's UI text lives here, not in content.ts: the Worker turns content.ts into the
+// assistant's knowledge, so UI strings there would end up in its documents.
 import type { ClientErrorCode } from './client'
 
 export const askStrings = {

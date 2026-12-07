@@ -60,8 +60,15 @@ function stopReason(reason: string | null): AskStopReason {
   return reason === 'end_turn' || reason === 'max_tokens' || reason === 'refusal' ? reason : 'other'
 }
 
+// One client per Worker instance, reused across requests (and its connection pool with it).
+let cached: { apiKey: string; client: Anthropic } | undefined
+function clientFor(apiKey: string): Anthropic {
+  if (cached?.apiKey !== apiKey) cached = { apiKey, client: new Anthropic({ apiKey, maxRetries: 1, timeout: 60_000 }) }
+  return cached.client
+}
+
 export async function* streamClaude(req: AskRequest, apiKey: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 60_000 })
+  const client = clientFor(apiKey)
   const docs = knowledge(docsLang(req))
   const cited = new Set<number>()
 

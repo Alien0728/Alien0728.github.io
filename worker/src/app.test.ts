@@ -103,6 +103,30 @@ describe('POST /api/ask', () => {
     expect((await res.json()).error.code).toBe('bad_request')
   })
 
+  it('rejects a body over the size limit even without a Content-Length header', async () => {
+    const res = await app.request(
+      '/api/ask',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
+        body: new Blob([JSON.stringify(question('x'.repeat(20_000)))]).stream(),
+        // @ts-expect-error -- needed by Node's fetch for a streamed body
+        duplex: 'half',
+      },
+      env(),
+    )
+    expect(res.status).toBe(413)
+  })
+
+  it('rejects a body that is not JSON', async () => {
+    const res = await app.request(
+      '/api/ask',
+      { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ORIGIN }, body: '{not json' },
+      env(),
+    )
+    expect(res.status).toBe(400)
+  })
+
   it('accepts a full six-question conversation', async () => {
     const messages = Array.from({ length: 11 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'x' }))
     expect((await ask({ lang: 'zh', messages })).status).toBe(200)

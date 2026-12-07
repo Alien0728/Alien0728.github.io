@@ -42,18 +42,20 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 
+/** Grows the textarea with its text; the CSS max-height caps it. */
 function resize() {
   const el = input.value
   if (!el) return
   el.style.height = 'auto'
-  el.style.height = `${Math.min(el.scrollHeight, 132)}px`
+  el.style.height = `${el.scrollHeight}px`
 }
 
 // Follow the answer as it streams, unless the visitor has scrolled up to read.
+const FOLLOW_THRESHOLD_PX = 48
 let following = true
 function onScroll() {
   const el = log.value
-  if (el) following = el.scrollHeight - el.scrollTop - el.clientHeight < 48
+  if (el) following = el.scrollHeight - el.scrollTop - el.clientHeight < FOLLOW_THRESHOLD_PX
 }
 function scrollToEnd(force = false) {
   const el = log.value
@@ -70,8 +72,8 @@ watch(
   (status, before) => {
     if (before !== 'streaming' || !status || status === 'streaming') return
     const t = last.value!
-    announcement.value =
-      status === 'failed' ? s.value.errors[t.error ?? 'server'] : status === 'stopped' ? s.value.stopped : s.value.answered
+    const notes = { failed: s.value.errors[t.error ?? 'server'], stopped: s.value.stopped, refused: s.value.refused, truncated: s.value.truncated }
+    announcement.value = notes[status as keyof typeof notes] ?? s.value.answered
   },
 )
 
@@ -87,17 +89,22 @@ watch(
   },
 )
 
-const narrow = matchMedia('(max-width: 560px)')
+// Matches the full-screen breakpoint in the CSS below.
+const narrowQuery = matchMedia('(max-width: 560px)')
+const narrow = ref(narrowQuery.matches)
+const onNarrowChange = (e: MediaQueryListEvent) => (narrow.value = e.matches)
+narrowQuery.addEventListener('change', onNarrowChange)
+
 // Full-screen on phones: keep the page behind it from scrolling.
 watch(
-  () => props.open && narrow.matches,
+  () => props.open && narrow.value,
   (lock) => (document.body.style.overflow = lock ? 'hidden' : ''),
   { immediate: true },
 )
 
 // On phones the panel covers the page and locks its scroll, so close it first, then jump.
 function onSourceClick(e: MouseEvent, href: string) {
-  if (!narrow.matches) return
+  if (!narrow.value) return
   e.preventDefault()
   emit('close')
   void nextTick(() => {
@@ -116,6 +123,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
+  narrowQuery.removeEventListener('change', onNarrowChange)
   document.body.style.overflow = ''
 })
 
@@ -125,7 +133,23 @@ function newConversation() {
   focusInput()
 }
 
-const html = (t: Turn) => renderMarkdown(t.answer)
+// Rendering Markdown is the costly part of a re-render, and every streamed chunk re-renders the
+// whole list. Only the streaming answer changes, so reuse the HTML of the others.
+const rendered = new Map<number, { source: string; html: string }>()
+function html(t: Turn): string {
+  const hit = rendered.get(t.id)
+  if (hit?.source === t.answer) return hit.html
+  const out = renderMarkdown(t.answer)
+  rendered.set(t.id, { source: t.answer, html: out })
+  return out
+}
+watch(
+  () => turns.value.length,
+  () => {
+    const live = new Set(turns.value.map((t) => t.id))
+    for (const id of rendered.keys()) if (!live.has(id)) rendered.delete(id)
+  },
+)
 </script>
 
 <template>
