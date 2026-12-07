@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import AppIcon from './components/AppIcon.vue'
+import AskMe from './components/AskMe.vue'
 import CandleChart from './components/CandleChart.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { links } from './content'
@@ -229,4 +230,6 @@ async function copyEmail() {
       <a :href="links.source" target="_blank" rel="noopener">{{ t.footer.source }}</a>
     </div>
   </footer>
+
+  <AskMe />
 </template>

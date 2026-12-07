@@ -1,0 +1,87 @@
+import Anthropic from '@anthropic-ai/sdk'
+import type { DocumentBlockParam, MessageParam } from '@anthropic-ai/sdk/resources/messages/messages'
+import type { AskEvent, AskRequest, AskStopReason } from '../../src/ask/protocol'
+import { toFailure } from './errors'
+import { knowledge } from './knowledge'
+import { systemPrompt } from './prompt'
+
+export const MODEL = 'claude-haiku-5-5'
+
+/**
+ * Builds the Messages API request. The documents go at the start of the first user message with a
+ * cache breakpoint after the last one, so the system prompt and documents are cached together and
+ * every later question in any conversation (in the same site language) reads them from the cache.
+ */
+export function buildParams(req: AskRequest) {
+  const docs = knowledge(req.lang)
+  const documents: DocumentBlockParam[] = docs.map((d, i) => ({
+    type: 'document',
+    source: { type: 'text', media_type: 'text/plain', data: d.text },
+    title: d.title,
+    citations: { enabled: true },
+    ...(i === docs.length - 1 && { cache_control: { type: 'ephemeral' as const } }),
+  }))
+
+  const messages: MessageParam[] = req.messages.map((m, i) =>
+    i === 0 ? { role: 'user', content: [...documents, { type: 'text', text: m.content }] } : { role: m.role, content: m.content },
+  )
+
+  return {
+    model: MODEL,
+    // Includes the model's thinking. Answers are a few sentences, so this is plenty.
+    max_tokens: 2048,
+    system: systemPrompt(req.lang),
+    messages,
+    // Haiku 5.5 thinks by default; low effort keeps simple factual answers quick.
+    output_config: { effort: 'low' as const },
+  }
+}
+
+function stopReason(reason: string | null): AskStopReason {
+  return reason === 'end_turn' || reason === 'max_tokens' || reason === 'refusal' ? reason : 'other'
+}
+
+export async function* streamClaude(req: AskRequest, apiKey: string, signal: AbortSignal): AsyncGenerator<AskEvent> {
+  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 60_000 })
+  const docs = knowledge(req.lang)
+  const cited = new Set<number>()
+
+  try {
+    const stream = client.messages.stream(buildParams(req), { signal })
+
+    for await (const event of stream) {
+      if (event.type !== 'content_block_delta') continue
+      const delta = event.delta
+      if (delta.type === 'text_delta') {
+        yield { type: 'text', data: { text: delta.text } }
+      } else if (delta.type === 'citations_delta' && delta.citation.type === 'char_location') {
+        const doc = delta.citation.document_index
+        const source = docs[doc]
+        if (source && !cited.has(doc)) {
+          cited.add(doc)
+          yield { type: 'source', data: { doc, title: source.title, href: source.href } }
+        }
+      }
+    }
+
+    const final = await stream.finalMessage()
+    const u = final.usage
+    // Shows up in the Worker's logs: enough to watch cost and cache hits.
+    console.log(
+      JSON.stringify({
+        lang: req.lang,
+        turns: Math.ceil(req.messages.length / 2),
+        stop: final.stop_reason,
+        refusal: final.stop_reason === 'refusal' ? (final.stop_details?.category ?? null) : undefined,
+        input: u.input_tokens,
+        cacheRead: u.cache_read_input_tokens ?? 0,
+        cacheWrite: u.cache_creation_input_tokens ?? 0,
+        output: u.output_tokens,
+      }),
+    )
+    yield { type: 'done', data: { stopReason: stopReason(final.stop_reason) } }
+  } catch (err) {
+    if (err instanceof Anthropic.APIUserAbortError || signal.aborted) return
+    throw toFailure(err)
+  }
+}

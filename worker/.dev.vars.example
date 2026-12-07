@@ -1,0 +1,2 @@
+# Local secrets for `wrangler dev`. Never commit the real file.
+ANTHROPIC_API_KEY=
