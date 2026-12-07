@@ -200,6 +200,16 @@ async function copyEmail() {
     <!-- Contact -->
     <section id="contact" class="section">
       <div class="container">
+        <div id="faq" class="faq" v-reveal>
+          <p class="eyebrow">{{ t.faq.eyebrow }}</p>
+          <h2 class="section__title">{{ t.faq.title }}</h2>
+          <dl class="faq__list">
+            <div v-for="item in t.faq.items" :key="item.q" class="card faq__item">
+              <dt>{{ item.q }}</dt>
+              <dd>{{ item.a }}</dd>
+            </div>
+          </dl>
+        </div>
         <div class="contact" v-reveal>
           <p class="eyebrow eyebrow--light">{{ t.contact.eyebrow }}</p>
           <h2 class="contact__title">{{ t.contact.title }}</h2>

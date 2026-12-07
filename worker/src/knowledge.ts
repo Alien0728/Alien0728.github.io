@@ -2,7 +2,6 @@
 // The site and the assistant share one source, so editing the site updates the answers too.
 import { content, links } from '../../src/content'
 import type { AskLang } from '../../src/ask/protocol'
-import { FAQ } from './faq'
 
 export interface KnowledgeDoc {
   /** Shown to visitors as the source of an answer, e.g. "Experience · Perfso Technology". */
@@ -65,6 +64,7 @@ export function thirdPersonEn(text: string): string {
     .map(conjugate)
     .join('')
     .replace(/\bTaught myself\b/g, 'Independently learned')
+    .replace(/\bI don't\b/g, `${n} doesn't`)
     .replace(/\bI'm\b/g, `${n} is`)
     .replace(/\bI've\b/g, `${n} has`)
     .replace(/\bI'd\b/g, `${n} would`)
@@ -140,11 +140,12 @@ function build(lang: AskLang): KnowledgeDoc[] {
     ),
   }
 
+  // Only the answers: the questions say "you", which the model would copy. No "Topic:" labels
+  // either, for the same reason.
+  const faq: KnowledgeDoc = { title: t.faq.eyebrow, href: '#faq', text: bullets(t.faq.items.map((i) => i.a)) }
+
   const rewrite = zh ? thirdPersonZh : thirdPersonEn
-  const site = [profile, ...jobs, ...projects, skills].map((d) => ({ ...d, text: rewrite(d.text) }))
-  // Already in the third person, so it skips the rewrite.
-  const faq: KnowledgeDoc = { title: FAQ[lang].title, href: '#contact', text: bullets(FAQ[lang].items) }
-  return [...site, faq, { ...contact, text: rewrite(contact.text) }]
+  return [profile, ...jobs, ...projects, skills, faq, contact].map((d) => ({ ...d, text: rewrite(d.text) }))
 }
 
 const cache: Partial<Record<AskLang, KnowledgeDoc[]>> = {}

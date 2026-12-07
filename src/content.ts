@@ -76,6 +76,8 @@ export interface Content {
   experience: { eyebrow: string; title: string; jobs: Job[] }
   projects: { eyebrow: string; title: string; intro: string; items: Project[] }
   skills: { eyebrow: string; title: string; groups: SkillGroup[] }
+  /** Questions recruiters ask that the rest of the site doesn't answer. The assistant answers from these too. */
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] }
   contact: {
     eyebrow: string
     title: string
@@ -310,6 +312,23 @@ const en: Content = {
       { name: 'Tools & AI', items: ['Claude Code', 'Codex', 'Git', 'Docker', 'CI', 'Agile'] },
     ],
   },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Things recruiters often ask',
+    // Each answer must make sense without its question: the assistant only sees the answers.
+    items: [
+      {
+        q: 'When can you start?',
+        a: 'I left EOS INNO Technology Enterprise in December 2026 and can start immediately, with no notice period.',
+      },
+      {
+        q: 'Can you work in Singapore?',
+        a: "I'm willing to relocate to Singapore. I don't hold an Employment Pass yet, so working there would need an Employment Pass or S Pass sponsored by the employer.",
+      },
+      { q: 'What kind of role are you looking for?', a: "I'm looking for permanent, full-time roles only, not contract roles." },
+      { q: 'What time zone are you in?', a: "I'm based in Johor Bahru, on GMT+8, the same time zone as Singapore." },
+    ],
+  },
   contact: {
     eyebrow: 'Contact',
     title: "Let's build something together.",
@@ -517,6 +536,19 @@ const zh: Content = {
       { name: '专长', items: ['实时数据', '支付对接', '多语言 i18n', '响应式设计', '性能优化', '老系统迁移'] },
       { name: '移动端', items: ['Uni-app', 'Flutter', 'Firebase'] },
       { name: '工具与 AI', items: ['Claude Code', 'Codex', 'Git', 'Docker', 'CI', '敏捷开发'] },
+    ],
+  },
+  faq: {
+    eyebrow: '常见问题',
+    title: '招聘方常问的几件事',
+    items: [
+      { q: '什么时候可以到岗？', a: '我已于 2026 年 12 月从 EOS INNO Technology Enterprise 离职，可以随时到岗，没有通知期。' },
+      {
+        q: '可以在新加坡工作吗？',
+        a: '我愿意搬到新加坡工作。我目前还没有 Employment Pass，在新加坡工作需要雇主担保申请 Employment Pass 或 S Pass。',
+      },
+      { q: '考虑什么类型的职位？', a: '我只考虑正式的全职职位，不考虑合同制职位。' },
+      { q: '在哪个时区？', a: '我在新山，和新加坡同属 GMT+8 时区。' },
     ],
   },
   contact: {

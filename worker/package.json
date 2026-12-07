@@ -8,7 +8,8 @@
     "dev:mock": "wrangler dev --var MOCK:1",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "vitest run --config eval/vitest.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
