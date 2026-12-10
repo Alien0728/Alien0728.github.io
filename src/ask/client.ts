@@ -40,7 +40,9 @@ export interface StreamAskOptions {
 export async function streamAsk(request: AskRequest, options: StreamAskOptions): Promise<void> {
   const { url, signal, onEvent, connectTimeoutMs = 30_000, idleTimeoutMs = 20_000 } = options
 
-  if (navigator.onLine === false) throw new AskClientError('offline', 'The browser is offline.')
+  // No up-front navigator.onLine check: Android Chrome can report false for a while after coming
+  // back from the background, and refusing then made every Retry fail without sending anything.
+  // It only picks the message once a request has really failed.
   if (signal?.aborted) throw new AskClientError('aborted', 'Stopped.')
 
   const controller = new AbortController()
@@ -60,6 +62,7 @@ export async function streamAsk(request: AskRequest, options: StreamAskOptions):
     if (err instanceof AskClientError) return err
     if (timedOut) return new AskClientError('timeout', 'The server took too long.')
     if (signal?.aborted) return new AskClientError('aborted', 'Stopped.')
+    if (navigator.onLine === false) return new AskClientError('offline', 'The browser is offline.')
     return new AskClientError('network', 'Could not reach the server.')
   }
 

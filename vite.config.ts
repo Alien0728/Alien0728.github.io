@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
@@ -5,4 +6,9 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   base: '/',
   plugins: [vue()],
+  test: {
+    // The Worker in /worker has its own tests and config.
+    include: ['src/**/*.test.ts'],
+    environment: 'happy-dom',
+  },
 })

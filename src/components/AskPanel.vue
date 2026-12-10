@@ -65,6 +65,14 @@ watch(
   () => [last.value?.answer.length, last.value?.status, last.value?.sources.length, atLimit.value],
   () => void nextTick(() => scrollToEnd()),
 )
+// When the list gets shorter (the phone keyboard opens, or the input grows), its scrollTop stays
+// put, so the newest message slid out of view below. Keep it at the bottom if it was there.
+const logResize = new ResizeObserver(() => scrollToEnd())
+// Tapping the input opens the keyboard: show the latest message above it.
+function onInputFocus() {
+  following = true
+  scrollToEnd()
+}
 
 // Tell screen readers when an answer settles, instead of reading every streamed word.
 watch(
@@ -103,8 +111,9 @@ watch(
 )
 
 // A phone keyboard covers the bottom of the screen without shrinking 100dvh (iOS Safari, and
-// Android Chrome by default), which hid the input behind it. While the panel is full-screen, size
-// it to the part of the screen that is still visible instead.
+// Android Chrome unless the viewport meta tag asks for interactive-widget=resizes-content, as
+// index.html does), which hid the input behind it. While the panel is full-screen, size it to the
+// part of the screen that is still visible instead.
 const visible = ref<{ top: number; height: number } | null>(null)
 function onViewport() {
   const vv = window.visualViewport
@@ -116,6 +125,8 @@ function followViewport(on: boolean) {
   const method = on ? 'addEventListener' : 'removeEventListener'
   vv[method]('resize', onViewport)
   vv[method]('scroll', onViewport)
+  // The keyboard may have closed while the page was in the background, with no resize to follow.
+  document[method]('visibilitychange', onViewport)
   if (on) onViewport()
   else visible.value = null
 }
@@ -141,11 +152,13 @@ function onKey(e: KeyboardEvent) {
 }
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  if (log.value) logResize.observe(log.value)
   if (props.open) focusInput()
   scrollToEnd(true)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
+  logResize.disconnect()
   narrowQuery.removeEventListener('change', onNarrowChange)
   followViewport(false)
   document.body.style.overflow = ''
@@ -266,6 +279,7 @@ watch(
         enterkeyhint="send"
         @input="resize"
         @keydown="onKeydown"
+        @focus="onInputFocus"
       ></textarea>
       <button v-if="busy" class="ask-send" type="button" :aria-label="s.stop" :title="s.stop" @click="stop">
         <AppIcon name="stop" :size="16" />
