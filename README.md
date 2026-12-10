@@ -55,4 +55,4 @@ npm run dev
 npm run build
 ```
 
-Pushing to `main` builds and deploys to GitHub Pages with [GitHub Actions](.github/workflows/deploy.yml).
+`main` only changes through pull requests. Push a branch and open a pull request into `main`: once [CI](.github/workflows/ci.yml) passes, [Auto-merge](.github/workflows/auto-merge.yml) squash-merges it, deletes the branch and deploys to GitHub Pages ([deploy.yml](.github/workflows/deploy.yml)). Open it as a draft to keep it from merging.

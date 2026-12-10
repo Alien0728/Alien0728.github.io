@@ -1,0 +1,63 @@
+name: Auto-merge
+
+# main only changes through pull requests (branch protection). When CI passes on a pull request from
+# a branch of this repository, this squash-merges it, deletes the branch and deploys the site.
+# To keep a pull request open after CI passes, mark it as a draft.
+#
+# A merge made with GITHUB_TOKEN doesn't start `on: push` workflows, so deploy.yml is started here
+# with workflow_dispatch instead.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    # Pull requests from forks never merge on their own: only branches pushed to this repository.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # merge, delete the branch
+      pull-requests: write # merge
+      actions: write # start deploy.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge the pull request
+        id: merge
+        run: |
+          set -euo pipefail
+          # The open, ready pull request into main whose head is the commit CI just passed.
+          # A newer push has its own CI run, which merges it instead.
+          number=$(gh pr list --head "$BRANCH" --base main --state open --json number,isDraft,headRefOid \
+            --jq "map(select((.isDraft | not) and .headRefOid == \"$HEAD_SHA\")) | .[0].number // empty")
+          if [ -z "$number" ]; then
+            echo "No ready pull request into main at $HEAD_SHA on $BRANCH: nothing to merge."
+            exit 0
+          fi
+          gh pr merge "$number" --squash --match-head-commit "$HEAD_SHA"
+          echo "merged=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Delete the branch
+        if: steps.merge.outputs.merged
+        run: |
+          # "Automatically delete head branches" is on for the repository; this covers it being off.
+          if gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --silent 2>/dev/null; then
+            gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH"
+          fi
+
+      - name: Deploy
+        if: steps.merge.outputs.merged
+        run: gh workflow run deploy.yml --ref main

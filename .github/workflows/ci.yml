@@ -12,8 +12,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The job names are the checks main requires before a pull request can merge (branch
+  # protection). Renaming one means updating that setting too.
   site:
-    name: Site (typecheck + build)
+    name: Site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +27,7 @@ jobs:
       - run: npm run build
 
   worker:
-    name: Worker (typecheck + tests + bundle)
+    name: Worker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
