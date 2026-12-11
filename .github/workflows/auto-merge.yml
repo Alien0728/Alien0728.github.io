@@ -2,7 +2,8 @@ name: Auto-merge
 
 # main only changes through pull requests (branch protection). When CI passes on a pull request from
 # a branch of this repository, this squash-merges it, deletes the branch and deploys the site.
-# To keep a pull request open after CI passes, mark it as a draft.
+# To keep a pull request open after CI passes, mark it as a draft. Marking it ready again runs CI
+# (ci.yml listens for ready_for_review), and that run merges it.
 #
 # A merge made with GITHUB_TOKEN doesn't start `on: push` workflows, so deploy.yml is started here
 # with workflow_dispatch instead.
