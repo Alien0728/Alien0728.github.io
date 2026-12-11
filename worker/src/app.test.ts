@@ -168,7 +168,7 @@ describe('knowledge', () => {
     // The FAQ is shown on the site in the first person, like the rest of it, and rewritten here.
     const faq = en.find((d) => d.title === 'FAQ')!
     expect(faq.href).toBe('#faq')
-    expect(faq.text).toContain('Khian Meng is looking for permanent, full-time roles only')
+    expect(faq.text).toContain('Khian Meng is looking for frontend or full stack developer roles, permanent and full-time only')
     expect(faq.text).toContain("Khian Meng doesn't hold an Employment Pass yet")
     expect(faq.text).toContain('Khian Meng has AI write the unit tests. Then Khian Meng runs through the whole flow personally')
     // Only the assistant gives the salary; the site links the résumé without the phone number.

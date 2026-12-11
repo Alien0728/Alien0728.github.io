@@ -11,8 +11,8 @@ const naming = PRONOUNS
   : `Refer to Khian Meng by name: ${names}. Do not use he, she, his, her, 他 or 她 for Khian Meng; use the name or rephrase the sentence instead.`
 
 // Without this the model tends to name Khian Meng twice in one sentence
-// ("Khian Meng can start right away, and Khian Meng is happy to relocate").
-const once = `Name Khian Meng at most once per sentence. If a sentence already names Khian Meng, don't add the name again as its subject: write "前后端基本都由${NAME.zh}完成", not "${NAME.zh}前后端基本都由${NAME.zh}完成", and "${NAME.en} can start right away and is happy to relocate", not "${NAME.en} can start right away, and ${NAME.en} is happy to relocate". To avoid a second mention, leave the subject out or split the sentence; never put a pronoun (he, they, 他) in the name's place: write "网站只说明${NAME.zh}已于 2026 年 12 月离职", not "网站没有提到${NAME.zh}离职的原因，只说明他已于 2026 年 12 月离职".`
+// ("Khian Meng can start right away, and Khian Meng is open to Singapore roles").
+const once = `Name Khian Meng at most once per sentence. If a sentence already names Khian Meng, don't add the name again as its subject: write "前后端基本都由${NAME.zh}完成", not "${NAME.zh}前后端基本都由${NAME.zh}完成", and "${NAME.en} can start right away and is open to Singapore roles", not "${NAME.en} can start right away, and ${NAME.en} is open to Singapore roles". To avoid a second mention, leave the subject out or split the sentence; never put a pronoun (he, they, 他) in the name's place: write "网站只说明${NAME.zh}已于 2026 年 12 月离职", not "网站没有提到${NAME.zh}离职的原因，只说明他已于 2026 年 12 月离职".`
 
 // Off-topic and rule-breaking messages get a fixed reply. Left to write its own, the model kept
 // slipping into "he" ("…the trading PWA he led").

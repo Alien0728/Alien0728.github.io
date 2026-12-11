@@ -93,9 +93,9 @@ export interface Content {
 
 const en: Content = {
   meta: {
-    title: 'Goh Khian Meng — Frontend Developer (Vue.js)',
+    title: 'Goh Khian Meng — Frontend / Full Stack Developer',
     description:
-      'Frontend developer with 6+ years in fintech. Vue 3 + TypeScript, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore, Malaysia and remote roles.',
+      'Frontend / full stack developer with 6+ years in fintech. Vue 3 + TypeScript, PHP + Laravel, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore and Malaysia roles.',
   },
   nav: [
     { id: 'about', label: 'About' },
@@ -116,10 +116,10 @@ const en: Content = {
     copied: 'Copied!',
   },
   hero: {
-    status: 'Available now · Singapore, Malaysia or remote',
+    status: 'Available now · Singapore & Malaysia roles',
     hello: "Hi, I'm",
     name: 'Goh Khian Meng',
-    role: 'Frontend Developer · Vue 3 + TypeScript',
+    role: 'Frontend / Full Stack Developer · Vue 3 + TypeScript',
     tagline:
       'I build fast, dependable web apps for fintech: real-time trading interfaces and payment systems that move real money.',
     primary: 'See my work',
@@ -134,7 +134,7 @@ const en: Content = {
   },
   about: {
     eyebrow: 'About',
-    title: 'Frontend first, full stack when it counts.',
+    title: 'Frontend and full stack, built for fintech.',
     body: [
       "I'm a frontend developer from Johor Bahru, Malaysia. Most of my six years have been in fintech, where a laggy price or a double-credited payment is a real problem, so I care a lot about reliability as well as polish.",
       "My main tools are Vue 3 and TypeScript, and I'm comfortable on the back end with PHP (Laravel, ThinkPHP), MySQL and Redis. I've also led small teams as a project manager, from gathering requirements to shipping to production.",
@@ -156,7 +156,7 @@ const en: Content = {
     ],
     facts: [
       { label: 'Based in', value: 'Johor Bahru, Malaysia (GMT+8)' },
-      { label: 'Open to', value: 'Singapore · Malaysia · Remote' },
+      { label: 'Open to', value: 'Singapore (relocate or remote/hybrid) · Malaysia (on-site in JB, remote/hybrid elsewhere)' },
       { label: 'Languages', value: 'Mandarin (native), basic English & Malay' },
       { label: 'Education', value: 'Diploma in Computer Science, Southern University College' },
     ],
@@ -329,7 +329,14 @@ const en: Content = {
         q: 'Can you work in Singapore?',
         a: "I'm willing to relocate to Singapore and happy to work in the office every day, hybrid or remote. I don't hold an Employment Pass yet, so working there would need an Employment Pass or S Pass sponsored by the employer.",
       },
-      { q: 'What kind of role are you looking for?', a: "I'm looking for permanent, full-time roles only, not contract roles." },
+      {
+        q: 'What kind of role are you looking for?',
+        a: "I'm looking for frontend or full stack developer roles, permanent and full-time only, not contract roles.",
+      },
+      {
+        q: 'Where in Malaysia can you work, and do you take remote roles?',
+        a: "I'm based in Johor Bahru. I can work on-site in Johor Bahru; for companies elsewhere in Malaysia I can work remote or hybrid, and I'm not relocating within Malaysia. I'm not looking for remote roles with companies outside Singapore and Malaysia.",
+      },
       { q: 'How long have you used Vue?', a: "I've used Vue for more than five years." },
       {
         q: 'How do you test your code?',
@@ -341,7 +348,7 @@ const en: Content = {
   contact: {
     eyebrow: 'Contact',
     title: "Let's build something together.",
-    text: "I'm looking for frontend (Vue.js) or frontend-focused full stack roles in Singapore, Malaysia or remote. I can start right away, and I'm happy to relocate.",
+    text: "I'm looking for frontend or full stack developer roles. In Singapore I can relocate or work remote/hybrid; in Malaysia I can work on-site in Johor Bahru, or remote/hybrid elsewhere. I can start right away.",
     emailLabel: 'Email me',
     resume: '/Goh_Khian_Meng_Resume.pdf',
     resumeLabel: 'Download CV (PDF)',
@@ -352,9 +359,9 @@ const en: Content = {
 
 const zh: Content = {
   meta: {
-    title: 'Goh Khian Meng — 前端开发工程师（Vue.js）',
+    title: 'Goh Khian Meng — 前端 / 全栈开发工程师',
     description:
-      '6 年多经验的前端开发工程师，专注金融科技。Vue 3 + TypeScript，实时交易界面与支付系统。人在新山，求职新加坡、马来西亚或远程岗位。',
+      '6 年多经验的前端 / 全栈开发工程师，专注金融科技。Vue 3 + TypeScript、PHP + Laravel，实时交易界面与支付系统。人在新山，求职新加坡、马来西亚岗位。',
   },
   nav: [
     { id: 'about', label: '关于' },
@@ -375,10 +382,10 @@ const zh: Content = {
     copied: '已复制！',
   },
   hero: {
-    status: '随时到岗 · 新加坡、马来西亚或远程',
+    status: '随时到岗 · 求职新加坡、马来西亚岗位',
     hello: '你好，我是',
     name: 'Goh Khian Meng',
-    role: '前端开发工程师 · Vue 3 + TypeScript',
+    role: '前端 / 全栈开发工程师 · Vue 3 + TypeScript',
     tagline: '我为金融科技打造快速、稳定的 Web 应用：实时交易界面，以及处理真金白银的支付系统。',
     primary: '看看我的作品',
     secondary: '联系我',
@@ -392,7 +399,7 @@ const zh: Content = {
   },
   about: {
     eyebrow: '关于我',
-    title: '以前端为主，需要时也能做全栈。',
+    title: '前端与全栈，专注金融科技。',
     body: [
       '我是来自马来西亚新山的前端开发工程师。6 年多的经验里，大部分时间在做金融科技产品。在这个领域，行情卡顿或重复入账都是真问题，所以我既在意界面打磨，也在意稳定可靠。',
       '我的主力是 Vue 3 和 TypeScript，后端也能用 PHP（Laravel、ThinkPHP）、MySQL 和 Redis。我也担任过项目经理，带小团队从收集需求一路做到上线。',
@@ -414,7 +421,7 @@ const zh: Content = {
     ],
     facts: [
       { label: '所在地', value: '马来西亚新山（GMT+8）' },
-      { label: '求职地区', value: '新加坡 · 马来西亚 · 远程' },
+      { label: '求职地区', value: '新加坡（可搬迁或远程/混合）· 马来西亚（新山可到岗，其他城市远程/混合）' },
       { label: '语言', value: '中文母语，英语和马来语能简单沟通' },
       { label: '学历', value: '南方大学学院 计算机科学文凭' },
     ],
@@ -559,7 +566,11 @@ const zh: Content = {
         q: '可以在新加坡工作吗？',
         a: '我愿意搬到新加坡工作，每天到公司上班、混合办公或远程都可以。我目前还没有 Employment Pass，在新加坡工作需要雇主担保申请 Employment Pass 或 S Pass。',
       },
-      { q: '考虑什么类型的职位？', a: '我只考虑正式的全职职位，不考虑合同制职位。' },
+      { q: '考虑什么类型的职位？', a: '我在找前端或全栈开发职位，只考虑正式的全职职位，不考虑合同制职位。' },
+      {
+        q: '马来西亚哪些地方可以工作？接受远程吗？',
+        a: '我在新山，新山的职位可以到公司上班；马来西亚其他城市的公司，我接受远程或混合办公，不会在马来西亚境内搬迁。新加坡和马来西亚以外的公司的远程职位，我暂不考虑。',
+      },
       { q: '用 Vue 多久了？', a: '我使用 Vue 已经超过 5 年。' },
       { q: '你怎么测试代码？', a: '我让 AI 编写单元测试，再亲自把完整流程跑一遍，确认一切正常。' },
       { q: '在哪个时区？', a: '我在新山，和新加坡同属 GMT+8 时区。' },
@@ -568,7 +579,7 @@ const zh: Content = {
   contact: {
     eyebrow: '联系',
     title: '一起做点好东西吧。',
-    text: '我正在寻找新加坡、马来西亚或远程的前端（Vue.js）岗位，或偏前端的全栈岗位。随时可以到岗，也愿意搬迁。',
+    text: '我正在寻找前端或全栈开发岗位：新加坡可搬迁，也接受远程或混合办公；马来西亚新山可到岗，其他城市接受远程或混合办公。随时可以到岗。',
     emailLabel: '发邮件给我',
     resume: '/Goh_Khian_Meng_Resume_CN.pdf',
     resumeLabel: '下载简历（PDF）',
