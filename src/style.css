@@ -656,6 +656,10 @@ button {
   font-size: 15px;
   color: var(--muted);
 }
+.job__points strong {
+  color: var(--ink);
+  font-weight: 600;
+}
 .job__points li::before {
   content: '';
   position: absolute;

@@ -2,6 +2,7 @@
 // The site and the assistant share one source, so editing the site updates the answers too.
 import { content, links } from '../../src/content'
 import type { AskLang } from '../../src/ask/protocol'
+import { plain } from '../../src/emphasis'
 import { ASSISTANT_ONLY } from './assistant-only'
 
 export interface KnowledgeDoc {
@@ -110,7 +111,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
     text: lines(
       `${job.role}, ${job.company} (${job.place})`,
       job.period,
-      bullets(job.points),
+      bullets(job.points.map(plain)),
       `${zh ? '技术' : 'Tech'}: ${job.tags.join(', ')}`,
     ),
   }))
