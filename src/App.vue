@@ -5,6 +5,7 @@ import AskMe from './components/AskMe.vue'
 import CandleChart from './components/CandleChart.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { links } from './content'
+import { emphasis } from './emphasis'
 import { useLocale } from './composables'
 
 const { t } = useLocale()
@@ -125,7 +126,12 @@ async function copyEmail() {
                 </p>
               </header>
               <ul class="job__points">
-                <li v-for="(pt, i) in job.points" :key="i">{{ pt }}</li>
+                <li v-for="(pt, i) in job.points" :key="i">
+                  <template v-for="(seg, j) in emphasis(pt)" :key="j">
+                    <strong v-if="seg.strong">{{ seg.text }}</strong>
+                    <template v-else>{{ seg.text }}</template>
+                  </template>
+                </li>
               </ul>
               <ul class="tags">
                 <li v-for="tag in job.tags" :key="tag">{{ tag }}</li>
