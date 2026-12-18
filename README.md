@@ -63,7 +63,7 @@ src/
       ExperienceItem.vue  ProjectCard.vue   (one job / one project, used by their section)
 ```
 
-The rules, checked by [`src/structure.test.ts`](src/structure.test.ts) in CI:
+The rules, checked by [`src/structure.test.ts`](src/structure.test.ts) in CI (the full set, and the pitfalls already hit, are in [`AGENTS.md`](AGENTS.md)):
 
 - `App.vue` holds only components (and `<main>`), no other markup and no `<style>`.
 - A section component is one `<section id="…">`, used once in `App.vue`. Every nav link (`nav` in `content.ts`) has exactly one.
