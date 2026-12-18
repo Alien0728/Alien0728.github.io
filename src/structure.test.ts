@@ -1,6 +1,6 @@
 // Keeps the page built from components: App.vue only composes, each area of the page is one
 // component that owns its markup and styles, and style.css holds only tokens, base styles and the
-// shared building blocks listed below. See "Structure" in the README.
+// shared building blocks listed below. See AGENTS.md and "Structure" in the README.
 import { describe, expect, it } from 'vitest'
 import { content } from './content'
 
