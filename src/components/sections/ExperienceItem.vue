@@ -14,6 +14,7 @@ defineProps<{ job: Job }>()
         <p class="job__company">
           {{ job.company }} <span aria-hidden="true">·</span> {{ job.place }}
         </p>
+        <p v-if="job.note" class="job__note">{{ job.note }}</p>
       </header>
       <ul class="job__points">
         <li v-for="(pt, i) in job.points" :key="i">
@@ -71,6 +72,11 @@ defineProps<{ job: Job }>()
   font-size: 15px;
   color: var(--accent);
   font-weight: 500;
+}
+.job__note {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
 }
 .job__points {
   margin: 16px 0 18px;
