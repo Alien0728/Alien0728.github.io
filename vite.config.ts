@@ -10,5 +10,7 @@ export default defineConfig({
     // The Worker in /worker has its own tests and config.
     include: ['src/**/*.test.ts'],
     environment: 'happy-dom',
+    // Vitest blanks CSS by default; src/structure.test.ts reads style.css's rules.
+    css: { include: [/\/src\/style\.css/] },
   },
 })
