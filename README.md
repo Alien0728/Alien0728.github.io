@@ -66,11 +66,11 @@ src/
 The rules, checked by [`src/structure.test.ts`](src/structure.test.ts) in CI (the full set, and the pitfalls already hit, are in [`AGENTS.md`](AGENTS.md)):
 
 - `App.vue` holds only components (and `<main>`), no other markup and no `<style>`.
-- A section component is one `<section id="…">`, used once in `App.vue`. Every nav link (`nav` in `content.ts`) has exactly one.
+- A section component is one `<section>`, used once in `App.vue`, with exactly one `id` for links: on the section, or on the element inside it the link is about (`#contact` is on the contact card). Every nav link (`nav` in `content.ts`) has exactly one.
 - A component's styles live in its own `<style scoped>`, media queries included. Only `AskMe` / `AskPanel` may use an unscoped style (for the v-html Markdown), and only for `ask-` classes.
 - `style.css` styles only the shared classes listed in `SHARED_CLASSES` in the test (`.btn`, `.card`, `.section`, `.tags`…). A class used by one component belongs in that component.
 
-To add a section: write `components/sections/<Name>Section.vue` with a `<section id="…">` root and scoped styles, add its text to both languages in `content.ts`, add it to `App.vue`, and add a `nav` entry if it should be in the menu.
+To add a section: write `components/sections/<Name>Section.vue` with a `<section>` root, one `id` for links, and scoped styles, add its text to both languages in `content.ts`, add it to `App.vue`, and add a `nav` entry if it should be in the menu.
 
 ## Develop
 
