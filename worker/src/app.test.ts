@@ -165,6 +165,9 @@ describe('knowledge', () => {
     expect(en.at(-1)!.text).toContain('gkhianmeng@gmail.com')
     expect(en.some((d) => d.title === 'Experience · Perfso Technology')).toBe(true)
     expect(zh.some((d) => d.title === '经历 · Perfso Technology')).toBe(true)
+    // A job's note (how Perfso and EOS INNO connect) reaches the assistant too.
+    expect(en.find((d) => d.href === '#exp-eos-inno')!.text).toContain('Same business and team as Perfso Technology')
+    expect(zh.find((d) => d.href === '#exp-perfso')!.text).toContain('同一业务和团队延续为 EOS INNO')
     // The FAQ is shown on the site in the first person, like the rest of it, and rewritten here.
     const faq = en.find((d) => d.title === 'FAQ')!
     expect(faq.href).toBe('#faq')

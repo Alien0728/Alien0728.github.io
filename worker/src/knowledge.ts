@@ -111,6 +111,7 @@ function build(lang: AskLang): KnowledgeDoc[] {
     text: lines(
       `${job.role}, ${job.company} (${job.place})`,
       job.period,
+      job.note,
       bullets(job.points.map(plain)),
       `${zh ? '技术' : 'Tech'}: ${job.tags.join(', ')}`,
     ),

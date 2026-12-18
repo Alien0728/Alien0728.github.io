@@ -19,6 +19,8 @@ export interface Job {
   company: string
   place: string
   period: string
+  /** Optional one-line context under the company, e.g. how two jobs connect. */
+  note?: string
   points: string[]
   tags: string[]
 }
@@ -172,6 +174,7 @@ const en: Content = {
         company: 'EOS INNO Technology Enterprise',
         place: 'Johor, Malaysia',
         period: 'Mar 2025 – Dec 2026',
+        note: 'Same business and team as Perfso Technology, continued here after the company restructured in Mar 2025.',
         points: [
           'Led the **AI-driven development** of a mobile-first, **real-time crypto trading PWA** in **Vue 3, TypeScript, Vite and Pinia**: **160+ views**, **10 languages**, light and dark themes. It passed internal product testing.',
           'Built the real-time data layer: **WebSocket auto-reconnect** with exponential backoff and resubscription, a **Web Worker clock** so heartbeats survive background tabs, and **100 ms batched market updates** to cut re-renders.',
@@ -186,6 +189,7 @@ const en: Content = {
         company: 'Perfso Technology',
         place: 'Johor, Malaysia',
         period: 'Nov 2020 – Feb 2025',
+        note: 'The same business and team continued as EOS INNO Technology Enterprise from Mar 2025.',
         points: [
           'Built a **payment gateway** for the Vietnam market, writing nearly all of it myself: the payment pages in Vue, and the back end (MVC and admin UI) in Laravel. It went from kickoff to production in **under 2 months** and grew to **over RM 1M in monthly revenue**.',
           '**Project manager** for the gateway: worked out requirements with the client, helped merchants with API integration and technical issues, and led 2 developers who handled basic business requirements and acted as backup.',
@@ -443,6 +447,7 @@ const zh: Content = {
         company: 'EOS INNO Technology Enterprise',
         place: '马来西亚柔佛',
         period: '2025 年 3 月 – 2026 年 12 月',
+        note: '2025 年 3 月公司重组后，原 Perfso Technology 的同一业务和团队延续到这里。',
         points: [
           '主导用 **AI 开发**移动端优先的**实时加密货币交易 PWA**（**Vue 3、TypeScript、Vite、Pinia**）：**160+ 个页面**、**10 种语言**、深色 / 浅色主题，已通过产品内部测试。',
           '搭建实时数据层：**WebSocket 按指数退避自动重连**并恢复订阅；用 **Web Worker 计时**，让后台标签页的心跳不被限速；行情**每 100 毫秒批量处理**，减少重复渲染。',
@@ -457,6 +462,7 @@ const zh: Content = {
         company: 'Perfso Technology',
         place: '马来西亚柔佛',
         period: '2020 年 11 月 – 2025 年 2 月',
+        note: '2025 年 3 月起，同一业务和团队延续为 EOS INNO Technology Enterprise。',
         points: [
           '从零开发面向越南市场的**支付网关**，前后端基本都由我一人完成：支付页面用 Vue，后端（MVC 和管理后台界面）用 Laravel。**不到 2 个月**从立项到上线，后来平台**每月收益超过 100 万马币**。',
           '担任这个项目的**项目经理**：和客户讨论需求，协助商户完成接口对接、解决技术问题，并带领 2 名开发处理基础业务需求，主要作为后备人手。',
