@@ -21,9 +21,10 @@ async function copyEmail() {
 </script>
 
 <template>
-  <section id="contact" class="section contact-section">
+  <!-- #contact is on the card, not the section: links land on the card itself. -->
+  <section class="section contact-section">
     <div class="container">
-      <div class="contact" v-reveal>
+      <div id="contact" class="contact" v-reveal>
         <p class="eyebrow eyebrow--light">{{ t.contact.eyebrow }}</p>
         <h2 class="contact__title">{{ t.contact.title }}</h2>
         <p class="contact__text">{{ t.contact.text }}</p>

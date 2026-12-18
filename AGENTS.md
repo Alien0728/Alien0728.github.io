@@ -13,7 +13,8 @@ Vue 3 (`<script setup lang="ts">`) · TypeScript · Vite · plain CSS with custo
 ### Structure (enforced by `src/structure.test.ts`)
 
 - `src/App.vue` only composes components: `SiteHeader`, `<main>` with the sections, `SiteFooter`, `AskMe`. No other markup and no `<style>`.
-- Every area of the page is one component in `src/components/sections/<Name>Section.vue`. Its root is a single `<section id="…">`, and `App.vue` uses it once.
+- Every area of the page is one component in `src/components/sections/<Name>Section.vue`. Its root is a single `<section>`, and `App.vue` uses it once.
+- Each section component has exactly one static `id`, the one links point at: on the `<section>` by default, or on the element inside it that the link is about (`#contact` is on the contact card, so links land on the card, not on the section's top padding).
 - Every nav entry (`nav` in `src/content.ts`) has exactly one section component with that id. Adding a section to the menu means adding it to `nav` in **both** languages.
 - A repeated block (a job, a project card) is its own component next to its section, with typed props (`defineProps<{ job: Job }>()`).
 - Styles live in the component's `<style scoped>`, media queries included. Only `AskMe` / `AskPanel` may use an unscoped style (for the v-html Markdown), and only for `ask-` classes.

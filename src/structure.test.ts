@@ -38,6 +38,8 @@ const UNSCOPED_STYLES: Record<string, string> = {
 
 const stripComments = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '')
 const template = (sfc: string) => stripComments(/<template>([\s\S]*)<\/template>/.exec(sfc)?.[1] ?? '')
+/** Static id="…" attributes (bound :id ones are left out). */
+const staticIds = (tpl: string) => [...tpl.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1]!)
 const classSelectors = (css: string) => [...stripComments(css).matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((m) => m[1]!)
 
 describe('page structure', () => {
@@ -49,19 +51,21 @@ describe('page structure', () => {
     expect(html, 'move this markup into a component').toEqual([])
   })
 
-  it('each section component is one <section> with an id, used once in App.vue', () => {
+  it('each section component is one <section> with one link target, used once in App.vue', () => {
     const app = template(read('App.vue'))
     for (const file of sectionFiles) {
       const root = template(read(file)).trim()
-      expect(root, file).toMatch(/^<section\s+id="[\w-]+"[^>]*>[\s\S]*<\/section>$/)
+      expect(root, file).toMatch(/^<section[\s>][\s\S]*<\/section>$/)
       expect(root.match(/<section[\s>]/g), `${file}: one section per component`).toHaveLength(1)
+      // The id links point at: on the <section>, or on the one element inside it the link is about.
+      expect(staticIds(root), `${file}: one static id`).toHaveLength(1)
       const name = file.slice(SECTIONS_DIR.length, -'.vue'.length)
       expect(app.match(new RegExp(`<${name}\\b`, 'g')), `${name} in App.vue`).toHaveLength(1)
     }
   })
 
   it('every nav link has exactly one section component', () => {
-    const ids = sectionFiles.map((f) => /<section\s+id="([\w-]+)"/.exec(read(f))![1])
+    const ids = sectionFiles.flatMap((f) => staticIds(template(read(f))))
     for (const locale of Object.values(content)) {
       for (const { id } of locale.nav) expect(ids.filter((x) => x === id), `#${id}`).toHaveLength(1)
     }
