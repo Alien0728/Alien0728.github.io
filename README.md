@@ -47,6 +47,31 @@ Vue 3 (`<script setup>`) · TypeScript · Vite · plain CSS with custom properti
 
 All text lives in [`src/content.ts`](src/content.ts), one object per language.
 
+## Structure
+
+Every area of the page is its own component, and [`src/App.vue`](src/App.vue) only puts them together:
+
+```
+src/
+  App.vue                     SiteHeader · main(sections) · SiteFooter · AskMe — no markup or styles of its own
+  style.css                   tokens, base styles and shared building blocks only
+  components/
+    SiteHeader.vue  SiteFooter.vue  AskMe.vue  AskPanel.vue  AppIcon.vue  CandleChart.vue
+    sections/
+      HeroSection.vue  AboutSection.vue  ExperienceSection.vue  ProjectsSection.vue
+      SkillsSection.vue  FaqSection.vue  ContactSection.vue
+      ExperienceItem.vue  ProjectCard.vue   (one job / one project, used by their section)
+```
+
+The rules, checked by [`src/structure.test.ts`](src/structure.test.ts) in CI:
+
+- `App.vue` holds only components (and `<main>`), no other markup and no `<style>`.
+- A section component is one `<section id="…">`, used once in `App.vue`. Every nav link (`nav` in `content.ts`) has exactly one.
+- A component's styles live in its own `<style scoped>`, media queries included. Only `AskMe` / `AskPanel` may use an unscoped style (for the v-html Markdown), and only for `ask-` classes.
+- `style.css` styles only the shared classes listed in `SHARED_CLASSES` in the test (`.btn`, `.card`, `.section`, `.tags`…). A class used by one component belongs in that component.
+
+To add a section: write `components/sections/<Name>Section.vue` with a `<section id="…">` root and scoped styles, add its text to both languages in `content.ts`, add it to `App.vue`, and add a `nav` entry if it should be in the menu.
+
 ## Develop
 
 ```bash
