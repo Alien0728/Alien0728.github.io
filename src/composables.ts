@@ -92,3 +92,31 @@ export const vReveal: Directive<HTMLElement, number | undefined> = {
     revealObserver?.unobserve(el)
   },
 }
+
+/**
+ * Opening a link like /#contact: the page is built by JS and the web fonts swap in late, so the
+ * browser's own jump happens before the layout settles and the content above keeps growing, which
+ * leaves the visitor short of the target (in Skills, for #contact). Jump again once the page has
+ * loaded and the fonts are in, unless the visitor has already started scrolling.
+ */
+export function jumpToHashWhenSettled() {
+  const hash = location.hash
+  if (hash.length < 2) return
+  let touched = false
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+  const stop = () => (touched = true)
+  for (const e of events) addEventListener(e, stop, { passive: true, once: true })
+  const jump = () => {
+    if (touched || location.hash !== hash) return
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }
+  jump()
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }))
+  Promise.all([loaded, document.fonts?.ready]).then(() => {
+    // One more frame so layout from the swapped fonts is done.
+    requestAnimationFrame(() => {
+      jump()
+      for (const e of events) removeEventListener(e, stop)
+    })
+  })
+}

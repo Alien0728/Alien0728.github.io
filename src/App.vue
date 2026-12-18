@@ -206,8 +206,9 @@ async function copyEmail() {
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
+    <!-- FAQ + contact. #contact sits on the card itself: the FAQ above it is long, so a jump to the
+         section would land on the FAQ (or, with late layout shifts, back in Skills). -->
+    <section class="section">
       <div class="container">
         <div id="faq" class="faq" v-reveal>
           <p class="eyebrow">{{ t.faq.eyebrow }}</p>
@@ -219,7 +220,7 @@ async function copyEmail() {
             </div>
           </dl>
         </div>
-        <div class="contact" v-reveal>
+        <div id="contact" class="contact" v-reveal>
           <p class="eyebrow eyebrow--light">{{ t.contact.eyebrow }}</p>
           <h2 class="contact__title">{{ t.contact.title }}</h2>
           <p class="contact__text">{{ t.contact.text }}</p>

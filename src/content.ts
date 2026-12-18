@@ -102,6 +102,7 @@ const en: Content = {
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
+    { id: 'faq', label: 'FAQ' },
     { id: 'contact', label: 'Contact' },
   ],
   ui: {
@@ -373,6 +374,7 @@ const zh: Content = {
     { id: 'experience', label: '经历' },
     { id: 'projects', label: '项目' },
     { id: 'skills', label: '技能' },
+    { id: 'faq', label: '常见问题' },
     { id: 'contact', label: '联系' },
   ],
   ui: {
