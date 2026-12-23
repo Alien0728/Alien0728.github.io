@@ -95,9 +95,9 @@ export interface Content {
 
 const en: Content = {
   meta: {
-    title: 'Goh Khian Meng — Frontend / Full Stack Developer',
+    title: 'Goh Khian Meng — Full Stack Developer',
     description:
-      'Frontend / full stack developer with 6+ years in fintech. Vue 3 + TypeScript, PHP + Laravel, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore and Malaysia roles.',
+      'Full stack developer with 6+ years of experience, mostly in fintech. PHP + Laravel, Vue 3 + TypeScript, real-time trading interfaces and payment systems. Based in Johor Bahru, open to Singapore and Malaysia roles.',
   },
   nav: [
     { id: 'about', label: 'About' },
@@ -122,7 +122,7 @@ const en: Content = {
     status: 'Available now · Singapore & Malaysia roles',
     hello: "Hi, I'm",
     name: 'Goh Khian Meng',
-    role: 'Frontend / Full Stack Developer · Vue 3 + TypeScript',
+    role: 'Full Stack Developer · Laravel + Vue 3',
     tagline:
       'I build fast, dependable web apps for fintech: real-time trading interfaces and payment systems that move real money.',
     primary: 'See my work',
@@ -137,10 +137,10 @@ const en: Content = {
   },
   about: {
     eyebrow: 'About',
-    title: 'Frontend and full stack, built for fintech.',
+    title: 'Full stack, built for fintech.',
     body: [
-      "I'm a frontend developer from Johor Bahru, Malaysia. Most of my six years have been in fintech, where a laggy price or a double-credited payment is a real problem, so I care a lot about reliability as well as polish.",
-      "My main tools are Vue 3 and TypeScript, and I'm comfortable on the back end with PHP (Laravel, ThinkPHP), MySQL and Redis. I've also led small teams as a project manager, from gathering requirements to shipping to production.",
+      "I'm a full stack developer from Johor Bahru, Malaysia. Most of my six years have been in fintech, where a laggy price or a double-credited payment is a real problem, so I care a lot about reliability as well as polish.",
+      "I work with PHP (Laravel, ThinkPHP), MySQL and Redis on the back end, and Vue 3 and TypeScript on the front end. I've also led small teams as a project manager, from gathering requirements to shipping to production.",
     ],
     principlesTitle: 'How I work',
     principles: [
@@ -341,7 +341,7 @@ const en: Content = {
       },
       {
         q: 'What kind of role are you looking for?',
-        a: "I'm looking for frontend or full stack developer roles, permanent and full-time only, not contract roles.",
+        a: "I'm looking for full stack or frontend developer roles, permanent and full-time only, not contract roles.",
       },
       {
         q: 'Where in Malaysia can you work, and do you take remote roles?',
@@ -358,7 +358,7 @@ const en: Content = {
   contact: {
     eyebrow: 'Contact',
     title: "Let's build something together.",
-    text: "I'm looking for frontend or full stack developer roles. In Singapore I can relocate or work remote/hybrid; in Malaysia I can work on-site in Johor Bahru, or remote/hybrid elsewhere. I can start right away.",
+    text: "I'm looking for full stack or frontend developer roles. In Singapore I can relocate or work remote/hybrid; in Malaysia I can work on-site in Johor Bahru, or remote/hybrid elsewhere. I can start right away.",
     emailLabel: 'Email me',
     resume: '/Goh_Khian_Meng_Resume.pdf',
     resumeLabel: 'Download CV (PDF)',
@@ -369,9 +369,9 @@ const en: Content = {
 
 const zh: Content = {
   meta: {
-    title: 'Goh Khian Meng — 前端 / 全栈开发工程师',
+    title: 'Goh Khian Meng — 全栈开发工程师',
     description:
-      '6 年多经验的前端 / 全栈开发工程师，专注金融科技。Vue 3 + TypeScript、PHP + Laravel，实时交易界面与支付系统。人在新山，求职新加坡、马来西亚岗位。',
+      '6 年多经验的全栈开发工程师，专注金融科技。PHP + Laravel、Vue 3 + TypeScript，实时交易界面与支付系统。人在新山，求职新加坡、马来西亚岗位。',
   },
   nav: [
     { id: 'about', label: '关于' },
@@ -396,7 +396,7 @@ const zh: Content = {
     status: '随时到岗 · 求职新加坡、马来西亚岗位',
     hello: '你好，我是',
     name: 'Goh Khian Meng',
-    role: '前端 / 全栈开发工程师 · Vue 3 + TypeScript',
+    role: '全栈开发工程师 · Laravel + Vue 3',
     tagline: '我为金融科技打造快速、稳定的 Web 应用：实时交易界面，以及处理真金白银的支付系统。',
     primary: '看看我的作品',
     secondary: '联系我',
@@ -410,10 +410,10 @@ const zh: Content = {
   },
   about: {
     eyebrow: '关于我',
-    title: '前端与全栈，专注金融科技。',
+    title: '全栈开发，专注金融科技。',
     body: [
-      '我是来自马来西亚新山的前端开发工程师。6 年多的经验里，大部分时间在做金融科技产品。在这个领域，行情卡顿或重复入账都是真问题，所以我既在意界面打磨，也在意稳定可靠。',
-      '我的主力是 Vue 3 和 TypeScript，后端也能用 PHP（Laravel、ThinkPHP）、MySQL 和 Redis。我也担任过项目经理，带小团队从收集需求一路做到上线。',
+      '我是来自马来西亚新山的全栈开发工程师。6 年多的经验里，大部分时间在做金融科技产品。在这个领域，行情卡顿或重复入账都是真问题，所以我既在意界面打磨，也在意稳定可靠。',
+      '我后端用 PHP（Laravel、ThinkPHP）、MySQL 和 Redis，前端用 Vue 3 和 TypeScript。我也担任过项目经理，带小团队从收集需求一路做到上线。',
     ],
     principlesTitle: '我的做事方式',
     principles: [
@@ -584,7 +584,7 @@ const zh: Content = {
         q: '可以在新加坡工作吗？',
         a: '我愿意搬到新加坡工作，每天到公司上班、混合办公或远程都可以。我目前还没有 Employment Pass，在新加坡工作需要雇主担保申请 Employment Pass 或 S Pass。',
       },
-      { q: '考虑什么类型的职位？', a: '我在找前端或全栈开发职位，只考虑正式的全职职位，不考虑合同制职位。' },
+      { q: '考虑什么类型的职位？', a: '我在找全栈或前端开发职位，只考虑正式的全职职位，不考虑合同制职位。' },
       {
         q: '马来西亚哪些地方可以工作？接受远程吗？',
         a: '我在新山，新山的职位可以到公司上班；马来西亚其他城市的公司，我接受远程或混合办公，不会在马来西亚境内搬迁。新加坡和马来西亚以外的公司的远程职位，我暂不考虑。',
@@ -597,7 +597,7 @@ const zh: Content = {
   contact: {
     eyebrow: '联系',
     title: '一起做点好东西吧。',
-    text: '我正在寻找前端或全栈开发岗位：新加坡可搬迁，也接受远程或混合办公；马来西亚新山可到岗，其他城市接受远程或混合办公。随时可以到岗。',
+    text: '我正在寻找全栈或前端开发岗位：新加坡可搬迁，也接受远程或混合办公；马来西亚新山可到岗，其他城市接受远程或混合办公。随时可以到岗。',
     emailLabel: '发邮件给我',
     resume: '/Goh_Khian_Meng_Resume_CN.pdf',
     resumeLabel: '下载简历（PDF）',
