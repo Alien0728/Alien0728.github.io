@@ -174,9 +174,10 @@ describe('knowledge', () => {
     expect(faq.text).toContain('Khian Meng is looking for full stack or frontend developer roles, permanent and full-time only')
     expect(faq.text).toContain("Khian Meng doesn't hold an Employment Pass yet")
     expect(faq.text).toContain('Khian Meng has AI write the unit tests. Then Khian Meng runs through the whole flow personally')
-    // Only the assistant gives the salary; the site links the résumé without the phone number.
+    // Only the assistant talks about salary, without a figure; the site links the résumé without the phone number.
     const contact = en.find((d) => d.href === '#contact')!
-    expect(contact.text).toContain('SGD 4,500 a month or more')
+    expect(contact.text).toContain('expected salary depends on the role')
+    expect(contact.text).not.toMatch(/SGD\s*\d/)
     expect(contact.text).toContain('https://alien0728.github.io/Goh_Khian_Meng_Resume.pdf')
     expect(zh.find((d) => d.href === '#contact')!.text).toContain('Goh_Khian_Meng_Resume_CN.pdf')
     expect(zh.find((d) => d.title === '常见问题')!.text).toContain('健明目前还没有 Employment Pass')
