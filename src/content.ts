@@ -188,7 +188,7 @@ const en: Content = {
         role: 'Frontend Developer (Full Stack)',
         company: 'Perfso Technology',
         place: 'Johor, Malaysia',
-        period: 'Nov 2020 – Feb 2025',
+        period: 'Dec 2020 – Feb 2025',
         note: 'The same business and team continued as EOS INNO Technology Enterprise from Mar 2025.',
         points: [
           'Built a **payment gateway** for the Vietnam market, writing nearly all of it myself: the payment pages in Vue, and the back end (MVC and admin UI) in Laravel. It went from kickoff to production in **under 2 months** and grew to **over RM 1M in monthly revenue**.',
@@ -461,7 +461,7 @@ const zh: Content = {
         role: '前端开发工程师（全栈）',
         company: 'Perfso Technology',
         place: '马来西亚柔佛',
-        period: '2020 年 11 月 – 2025 年 2 月',
+        period: '2020 年 12 月 – 2025 年 2 月',
         note: '2025 年 3 月起，同一业务和团队延续为 EOS INNO Technology Enterprise。',
         points: [
           '从零开发面向越南市场的**支付网关**，前后端基本都由我一人完成：支付页面用 Vue，后端（MVC 和管理后台界面）用 Laravel。**不到 2 个月**从立项到上线，后来平台**每月收益超过 100 万马币**。',
