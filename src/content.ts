@@ -204,7 +204,7 @@ const en: Content = {
         role: 'Programmer',
         company: 'WeShare Internet Technology',
         place: 'Johor Bahru, Malaysia',
-        period: 'Feb 2020 – Nov 2020',
+        period: 'Feb 2020 – Oct 2020',
         points: [
           'Taught myself **Flutter and Firebase** to build the company mobile app, and led planning and scope discussions with management.',
         ],
@@ -477,7 +477,7 @@ const zh: Content = {
         role: '程序员',
         company: 'WeShare Internet Technology',
         place: '马来西亚新山',
-        period: '2020 年 2 月 – 2020 年 11 月',
+        period: '2020 年 2 月 – 2020 年 10 月',
         points: ['自学 **Flutter 和 Firebase** 开发公司 App，并负责和管理层讨论项目规划与范围。'],
         tags: ['Flutter', 'Firebase'],
       },
